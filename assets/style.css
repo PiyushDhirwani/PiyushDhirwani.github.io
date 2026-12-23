@@ -77,17 +77,29 @@ a { color: var(--cyan); text-underline-offset: 3px; }
 }
 [data-scene="system"] .stats::before { content: ""; position: absolute; z-index: -1; }
 
-.picker {
-  position: fixed; z-index: 4; left: 0; right: 0; bottom: max(14px, env(safe-area-inset-bottom)); width: fit-content; margin: 0 auto;
-  display: flex; gap: 4px; max-width: calc(100vw - 24px); padding: 5px; overflow-x: auto; scrollbar-width: none;
-  background: var(--bar); border: 1px solid var(--line); border-radius: 999px; box-shadow: 0 14px 40px #00000059;
+/* Background menu */
+.picker { position: fixed; z-index: 4; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); }
+.picker button { font: inherit; color: var(--ink); cursor: pointer; }
+#background {
+  display: block; margin-left: auto; min-height: 48px; padding: 0 22px;
+  border: 1px solid transparent; border-radius: 999px; font-weight: 700; color: #fff;
+  background: linear-gradient(100deg, #d3125f, #6a35ff); box-shadow: 0 12px 34px #00000066;
 }
-.picker button {
-  flex: none; min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px;
-  background: none; color: var(--ink); font: inherit; font-size: 15px; font-weight: 650; cursor: pointer;
+#background[hidden], #backgrounds[hidden] { display: none; }
+#background:hover { box-shadow: 0 12px 34px #d3125f8c; }
+#backgrounds {
+  display: grid; gap: 4px; width: min(380px, calc(100vw - 32px)); max-height: calc(100vh - 170px); overflow-y: auto;
+  margin-bottom: 10px; padding: 8px; background: var(--bar); border: 1px solid var(--line); border-radius: 22px; box-shadow: 0 24px 70px #00000080;
 }
-.picker button:hover { background: var(--line); }
-.picker button[aria-pressed="true"] { background: linear-gradient(100deg, #d3125f, #6a35ff); color: #fff; }
+#backgrounds button {
+  display: flex; align-items: center; gap: 14px; padding: 8px; text-align: left;
+  background: none; border: 2px solid transparent; border-radius: 16px;
+}
+#backgrounds button:hover { background: var(--line); }
+#backgrounds button[aria-pressed="true"] { border-color: var(--pink); }
+#backgrounds canvas { flex: none; width: 112px; height: 63px; border-radius: 9px; }
+#backgrounds span { font-size: 14px; line-height: 1.35; color: var(--soft); }
+#backgrounds strong { display: block; font-size: 16px; color: var(--ink); }
 
 /* Header */
 .top {

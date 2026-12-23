@@ -1,4 +1,4 @@
-// Animated backgrounds. Each one has a name, a draw(view) function, the moment to show
+// Animated backgrounds. Each one has a name, a note for the menu, a draw(view) function, the moment to show
 // when motion is off (still) and how visible it stays behind the lower sections (rest).
 // view: { ctx, width, height, time, colours, status, ground, ink, light, pointer }
 // draw() works from view.time alone, so any moment can be drawn on its own.
@@ -80,7 +80,7 @@ const backgrounds = (() => {
     for (const d of devices) d.arc = arc(d.at, hub);
 
     return {
-      name: "Global devices", still: 11200, rest: 0.55,
+      name: "Global devices", note: "Devices around the world reporting home", still: 11200, rest: 0.55,
       draw({ ctx, width, height, time, colours, status, light, pointer }) {
         const R = Math.min(height * 0.62, Math.max(width * 0.46, height * 0.4));
         const cx = width * (width > 800 ? 0.53 : 0.5), cy = height * 0.56;
@@ -197,7 +197,7 @@ const backgrounds = (() => {
     };
 
     return {
-      name: "Neural network", still: 10900, rest: 0.5,
+      name: "Neural network", note: "Signals firing through the layers", still: 10900, rest: 0.5,
       draw({ ctx, width, height, time, colours, light, pointer }) {
         const yaw = 0.36 + 0.1 * Math.sin(time * 0.00017) + pointer.dx * 0.22;
         const pitch = 0.2 + 0.05 * Math.sin(time * 0.00013) + pointer.dy * 0.16;
@@ -342,7 +342,7 @@ const backgrounds = (() => {
     };
 
     return {
-      name: "Self-healing system", still: 13400, rest: 0.34,
+      name: "Self-healing system", note: "An AI agent repairs what breaks", still: 13400, rest: 0.34,
       draw({ ctx, width, height, time, colours, status, ground, ink, light, pointer }) {
         if (!plan || plan.width !== width || plan.height !== height) plan = build(width, height);
         const { cols, chips, wires, agent } = plan;
@@ -468,7 +468,7 @@ const backgrounds = (() => {
     const ramps = {};
 
     return {
-      name: "Gradient descent", still: 14600, rest: 0.5,
+      name: "Gradient descent", note: "How a model finds its answer", still: 14600, rest: 0.5,
       draw({ ctx, width, height, time, colours, ground, light, pointer }) {
         const stops = [colours[0], colours[1], colours[2], colours[3]];
         const ramp = ramps[stops] ||= Array.from({ length: 33 }, (_, i) => mix(stops, i / 32));
@@ -522,7 +522,7 @@ const backgrounds = (() => {
   const streams = (() => {
     const LINES = 34;
     return {
-      name: "Light streams", still: 9000, rest: 0.6,
+      name: "Light streams", note: "Calm, flowing colour", still: 9000, rest: 0.6,
       draw({ ctx, width, height, time: t, colours, pointer }) {
         // The bundle pinches together and fans out as it crosses the page
         const streamY = (i, x) => {

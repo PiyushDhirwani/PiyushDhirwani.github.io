@@ -64,27 +64,56 @@
   dim();
   start();
 
-  // Background switcher
-  const picker = document.createElement("div");
-  picker.className = "picker";
-  picker.setAttribute("role", "group");
-  picker.setAttribute("aria-label", "Background");
-  for (const [key, { name }] of Object.entries(backgrounds)) {
+  // Background menu for visitors
+  const opener = document.getElementById("background");
+  const menu = document.getElementById("backgrounds");
+  const choices = Object.entries(backgrounds).map(([key, { name, note }]) => {
     const choice = document.createElement("button");
+    const picture = document.createElement("canvas");
+    const words = document.createElement("span");
+    const title = document.createElement("strong");
     choice.type = "button";
-    choice.textContent = name;
+    picture.width = 224;
+    picture.height = 126;
+    title.textContent = name;
+    words.append(title, note);
+    choice.append(picture, words);
     choice.setAttribute("aria-pressed", key === scene);
     choice.addEventListener("click", () => {
       scene = root.dataset.scene = key;
-      for (const other of picker.children) other.setAttribute("aria-pressed", other === choice);
+      for (const other of choices) other.choice.setAttribute("aria-pressed", other.choice === choice);
       try { localStorage.setItem("background", key); } catch {}
-      choice.scrollIntoView({ block: "nearest", inline: "center", behavior: still.matches ? "auto" : "smooth" });
       dim();
       start();
     });
-    picker.append(choice);
-  }
-  document.body.append(picker);
+    menu.append(choice);
+    return { key, choice, picture };
+  });
+  const drawPictures = () => {
+    const light = isLight(), theme = themes[light ? "light" : "dark"];
+    for (const { key, picture } of choices) {
+      const view = { ctx: picture.getContext("2d"), width: 640, height: 360, time: backgrounds[key].still, light, pointer: { x: -999, y: -999, dx: 0, dy: 0 }, ...theme };
+      view.ctx.setTransform(0.35, 0, 0, 0.35, 0, 0);
+      view.ctx.globalAlpha = 1;
+      view.ctx.fillStyle = theme.ground;
+      view.ctx.fillRect(0, 0, 640, 360);
+      backgrounds[key].draw(view);
+    }
+  };
+  const showMenu = (open) => {
+    if (open) drawPictures();
+    menu.hidden = !open;
+    opener.setAttribute("aria-expanded", open);
+  };
+  opener.addEventListener("click", () => showMenu(menu.hidden));
+  button.addEventListener("click", () => { if (!menu.hidden) drawPictures(); });
+  document.addEventListener("click", (e) => {
+    if (!menu.hidden && !e.target.closest(".picker, #theme")) showMenu(false);
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !menu.hidden) { showMenu(false); opener.focus(); }
+  });
+  opener.hidden = false;
 
   // Pointer effects: the background reacts, cards glow under the pointer, pictures tilt
   if (matchMedia("(hover: hover)").matches && !still.matches) {
