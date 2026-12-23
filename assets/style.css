@@ -66,6 +66,29 @@ a { color: var(--cyan); text-underline-offset: 3px; }
 .sky i:nth-child(3) { left: 5vmax; bottom: -65vmax; background: radial-gradient(closest-side, #6a35ff, #6a35ff00); animation-duration: 27s; }
 @keyframes drift { to { transform: translate(14vmax, 10vmax) scale(1.18); } }
 
+#streams { opacity: var(--dim, 1); }
+/* The technical scenes sit on a darker, calmer sky */
+:root:not([data-scene="streams"]) { --sky: .42; }
+:root[data-theme="light"]:not([data-scene="streams"]) { --sky: .3; }
+
+/* Chips and labels need a cleaner space behind plain text */
+[data-scene="system"] :is(.intro, .band > .sub)::before, [data-scene="system"] .stats::before {
+  inset: 0; border-radius: 40px; background: var(--bg); box-shadow: 0 0 34px 30px var(--bg); opacity: .94;
+}
+[data-scene="system"] .stats::before { content: ""; position: absolute; z-index: -1; }
+
+.picker {
+  position: fixed; z-index: 4; left: 0; right: 0; bottom: max(14px, env(safe-area-inset-bottom)); width: fit-content; margin: 0 auto;
+  display: flex; gap: 4px; max-width: calc(100vw - 24px); padding: 5px; overflow-x: auto; scrollbar-width: none;
+  background: var(--bar); border: 1px solid var(--line); border-radius: 999px; box-shadow: 0 14px 40px #00000059;
+}
+.picker button {
+  flex: none; min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px;
+  background: none; color: var(--ink); font: inherit; font-size: 15px; font-weight: 650; cursor: pointer;
+}
+.picker button:hover { background: var(--line); }
+.picker button[aria-pressed="true"] { background: linear-gradient(100deg, #d3125f, #6a35ff); color: #fff; }
+
 /* Header */
 .top {
   position: sticky; top: 12px; z-index: 3;
@@ -196,7 +219,7 @@ h1 span {
 .skills > div:nth-child(n + 6) { grid-column: span 3; }
 .skills .main dd { font-size: clamp(24px, 3vw, 40px); line-height: 1.2; letter-spacing: -.02em; font-weight: 700; }
 
-.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px 36px; margin-top: 36px; }
+.stats { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px 36px; margin-top: 36px; }
 .stats li { position: relative; line-height: 1.4; }
 .stats strong {
   display: block; width: fit-content; margin-bottom: 8px;
@@ -233,7 +256,7 @@ h1 span {
 .school { display: flex; gap: 28px; align-items: center; }
 .school img { width: 120px; flex: none; background: #fff; border-radius: 50%; }
 
-.contact { padding: clamp(80px, 11vw, 160px) var(--gutter) 48px; text-align: center; }
+.contact { padding: clamp(80px, 11vw, 160px) var(--gutter) 120px; text-align: center; }
 .contact h2 { font-size: clamp(44px, 7vw, 100px); }
 .contact > p { margin-top: 14px; }
 .mail {
