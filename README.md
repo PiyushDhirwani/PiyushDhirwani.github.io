@@ -6,6 +6,7 @@ There is no build step. Edit the files and push to `main`.
 
 - `index.html`: all the text and links
 - `assets/style.css`: colours, type and layout
+- `assets/site.js`: animated background, theme button and motion
 - `assets/`: images and the font
 
 To preview locally, run `python3 -m http.server` here and open http://localhost:8000.

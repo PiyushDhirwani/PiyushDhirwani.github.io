@@ -15,7 +15,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0a4f8f">
+<meta name="theme-color" content="#0b0726">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -23,10 +23,10 @@
 <link rel="preload" href="/assets/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/style.css">
 <script>
-  // Apply the saved theme before the page paints. With none saved, the device setting is used.
+  // Apply the saved theme before the page paints. Dark is the default.
+  document.documentElement.classList.add("js");
   try {
-    const saved = localStorage.getItem("theme");
-    if (saved === "dark" || saved === "light") document.documentElement.dataset.theme = saved;
+    if (localStorage.getItem("theme") === "light") document.documentElement.dataset.theme = "light";
   } catch {}
 </script>
 <script type="application/ld+json">
@@ -47,6 +47,8 @@
 </script>
 </head>
 <body>
+<div class="sky" aria-hidden="true"><i></i><i></i><i></i></div>
+<canvas id="streams" aria-hidden="true"></canvas>
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="top">
@@ -58,14 +60,14 @@
     <a href="#certificates">Certificates</a>
     <a href="#contact">Contact</a>
   </nav>
-  <button id="theme" type="button" hidden>Dark mode</button>
+  <button id="theme" type="button" hidden>Light mode</button>
 </header>
 
 <main id="main">
 
   <section class="hero">
     <div class="intro">
-      <h1>Piyush Dhirwani</h1>
+      <h1>Piyush <span>Dhirwani</span></h1>
       <p class="lead">Software engineer at BNY, building scalable backend services with Java and Spring Boot.</p>
       <p>I own application development end to end, and I like building the workflows that shape the financial industry.</p>
       <p class="actions">
@@ -74,12 +76,21 @@
         <a class="button line" href="https://github.com/PiyushDhirwani">GitHub</a>
       </p>
     </div>
-    <img src="/assets/piyush-convocation.webp"
-         srcset="/assets/piyush-convocation-640.webp 640w, /assets/piyush-convocation.webp 1200w"
-         sizes="(max-width: 800px) 100vw, 46vw"
-         width="1200" height="1482" fetchpriority="high"
-         alt="Piyush in a blue graduation gown receiving a degree on stage at the IIT Gandhinagar convocation">
+    <div class="portrait" data-tilt>
+      <div class="frame">
+        <img src="/assets/piyush-convocation.webp"
+           srcset="/assets/piyush-convocation-640.webp 640w, /assets/piyush-convocation.webp 1200w"
+           sizes="(max-width: 800px) 90vw, 40vw"
+           width="1200" height="1482" fetchpriority="high"
+           alt="Piyush in a blue graduation gown receiving a degree on stage at the IIT Gandhinagar convocation">
+      </div>
+      <ul class="chips" aria-hidden="true"><li>Java</li><li>Spring Boot</li><li>Kafka</li><li>Google Cloud</li></ul>
+    </div>
   </section>
+
+  <div class="marquee" aria-hidden="true">
+    <ul><li>Java</li><li>Spring Boot</li><li>Kafka</li><li>REST APIs</li><li>Docker</li><li>Redis</li><li>Oracle DB</li><li>MongoDB</li><li>Python</li><li>Google Cloud</li><li>Splunk</li><li>Liquibase</li></ul><ul><li>Java</li><li>Spring Boot</li><li>Kafka</li><li>REST APIs</li><li>Docker</li><li>Redis</li><li>Oracle DB</li><li>MongoDB</li><li>Python</li><li>Google Cloud</li><li>Splunk</li><li>Liquibase</li></ul>
+  </div>
 
   <section class="band" id="experience">
     <h2>Experience</h2>
@@ -111,20 +122,21 @@
     </ol>
   </section>
 
-  <section class="band tint" id="skills">
+  <section class="band" id="skills">
     <h2>Skills</h2>
     <p class="sub">Backend first, with a good understanding of high-level and low-level system design. I also enjoy data structures, algorithms and competitive programming.</p>
     <dl class="skills">
-      <div class="main"><dt>Backend</dt><dd>Java, Spring Boot, Kafka, REST APIs, JPA, Java Executor, Flask, Maven</dd></div>
-      <div><dt>Languages</dt><dd>Java, Python, C++, C, SQL, MATLAB</dd></div>
-      <div><dt>Data</dt><dd>Oracle DB, MySQL, MongoDB, Redis, Liquibase</dd></div>
-      <div><dt>Cloud and operations</dt><dd>Google Cloud, Docker, Splunk, Git</dd></div>
-      <div><dt>Security and quality</dt><dd>Veracode, Nexus IQ, Swagger, Postman, Insomnia</dd></div>
-      <div><dt>Everyday tools</dt><dd>IntelliJ IDEA, VS Code, Windsurf, Jupyter Notebook, Jira, Confluence</dd></div>
+      <div class="card main"><dt>Backend</dt><dd>Java, Spring Boot, Kafka, REST APIs, JPA, Java Executor, Flask, Maven</dd></div>
+      <div class="card"><dt>Languages</dt><dd>Java, Python, C++, C, SQL, MATLAB</dd></div>
+      <div class="card"><dt>Data</dt><dd>Oracle DB, MySQL, MongoDB, Redis, Liquibase</dd></div>
+      <div class="card"><dt>Cloud and operations</dt><dd>Google Cloud, Docker, Splunk, Git</dd></div>
+      <div class="card"><dt>Security and quality</dt><dd>Veracode, Nexus IQ, Swagger, Postman, Insomnia</dd></div>
+      <div class="card"><dt>Everyday tools</dt><dd>IntelliJ IDEA, VS Code, Windsurf, Jupyter Notebook, Jira, Confluence</dd></div>
     </dl>
   </section>
 
-  <section class="band work" id="work">
+  <section class="band" id="work">
+    <div class="work">
     <div>
       <h2>Complex VPC on GCP</h2>
       <p>A virtual private cloud network project on Google Cloud Platform. The code is on GitHub, along with my other open source work.</p>
@@ -133,17 +145,18 @@
       <a class="button" href="https://github.com/PiyushDhirwani/Complex-VPC-on-GCP">View the project</a>
       <a class="button line" href="https://github.com/PiyushDhirwani?tab=repositories">All repositories</a>
     </p>
+    </div>
   </section>
 
   <section class="band" id="certificates">
     <h2>Certificates</h2>
     <div class="certs">
-      <a href="https://www.coursera.org/account/accomplishments/certificate/YY7PCAFDE9WP">
+      <a class="card" data-tilt href="https://www.coursera.org/account/accomplishments/certificate/YY7PCAFDE9WP">
         <img src="/assets/certificate-deep-learning.webp" width="1000" height="767" loading="lazy" alt="">
         <h3>Neural Networks and Deep Learning</h3>
         <p>DeepLearning.AI on Coursera</p>
       </a>
-      <a href="https://www.cloudskillsboost.google/public_profiles/8da44e09-d609-441f-b147-4d6f7bbf9ed5/badges/1708831">
+      <a class="card" data-tilt href="https://www.cloudskillsboost.google/public_profiles/8da44e09-d609-441f-b147-4d6f7bbf9ed5/badges/1708831">
         <img src="/assets/badge-google-cloud-ml.webp" width="800" height="534" loading="lazy" alt="">
         <h3>Perform Foundational Data, ML, and AI Tasks</h3>
         <p>Google Cloud skill badge, for training and deploying a machine learning model</p>
@@ -152,8 +165,8 @@
     <p class="sub">In progress: Cloud Data Analytics.</p>
   </section>
 
-  <section class="band tint pair">
-    <div class="school">
+  <section class="band pair">
+    <div class="card school">
       <img src="/assets/iitgn.webp" width="240" height="236" loading="lazy" alt="">
       <div>
         <h2>Education</h2>
@@ -161,7 +174,7 @@
         <p>Indian Institute of Technology Gandhinagar<br>November 2020 – June 2024</p>
       </div>
     </div>
-    <div>
+    <div class="card">
       <h2>Books I love</h2>
       <p>Two I would suggest to anyone:
         <a href="https://drive.google.com/file/d/11j4pKxNqPlH7kF-Hq7Y42JtretW10WPA/view?usp=sharing">my first pick</a> and
@@ -183,22 +196,6 @@
   </section>
 </main>
 
-<script>
-{
-  const root = document.documentElement;
-  const button = document.getElementById("theme");
-  const system = matchMedia("(prefers-color-scheme: dark)");
-  const isDark = () => (root.dataset.theme || (system.matches ? "dark" : "light")) === "dark";
-  const label = () => { button.textContent = isDark() ? "Light mode" : "Dark mode"; };
-  button.addEventListener("click", () => {
-    root.dataset.theme = isDark() ? "light" : "dark";
-    try { localStorage.setItem("theme", root.dataset.theme); } catch {}
-    label();
-  });
-  system.addEventListener("change", label);
-  label();
-  button.hidden = false;
-}
-</script>
+<script src="/assets/site.js"></script>
 </body>
 </html>
