@@ -41,6 +41,7 @@
 html { scroll-behavior: smooth; scroll-padding-top: 84px; background: var(--bg); }
 body {
   margin: 0;
+  isolation: isolate; /* keeps the background layers above any page colour */
   color: var(--ink);
   font: 17px/1.55 "Hanken Grotesk", system-ui, sans-serif;
   overflow-x: clip;
