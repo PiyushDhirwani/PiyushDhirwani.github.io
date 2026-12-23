@@ -101,7 +101,7 @@
   }
 
   // Sections rise into place the first time they are reached
-  const targets = document.querySelectorAll(".band > *, .jobs li, .skills > div");
+  const targets = document.querySelectorAll(".band > *, .jobs > li, .skills > div");
   const watcher = new IntersectionObserver((entries) => {
     for (const entry of entries) if (entry.isIntersecting) {
       entry.target.classList.add("seen");

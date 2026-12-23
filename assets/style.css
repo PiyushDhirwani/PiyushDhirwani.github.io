@@ -165,12 +165,12 @@ h1 span {
   content: ""; position: absolute; left: 9px; top: 20px; bottom: 20px; width: 4px; border-radius: 4px;
   background: linear-gradient(#ff3f86, #7a5cff, #2fd6ff);
 }
-.jobs li {
+.jobs > li {
   position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.6fr); gap: 8px 32px;
   padding: 28px; background: var(--card); border: 1px solid var(--line); border-radius: 24px;
 }
-.jobs li + li { margin-top: 18px; }
-.jobs li::before {
+.jobs > li + li { margin-top: 18px; }
+.jobs > li::before {
   content: ""; position: absolute; left: -44px; top: 32px; width: 22px; height: 22px;
   border-radius: 50%; background: var(--bg); border: 5px solid var(--cyan);
 }
@@ -180,7 +180,11 @@ h1 span {
 .now .when { color: var(--pink); }
 .now h3 { font-size: clamp(27px, 3vw, 40px); letter-spacing: -.02em; }
 .where { font-weight: 650; margin: 2px 0 10px; }
-.jobs div p:last-child { max-width: 42em; color: var(--soft); }
+.jobs div p:last-child, .jobs ul { max-width: 44em; color: var(--soft); }
+.jobs ul li { position: relative; padding-left: 20px; }
+.jobs ul li + li { margin-top: 8px; }
+.jobs ul li::before { content: ""; position: absolute; left: 0; top: .6em; width: 8px; height: 8px; border-radius: 50%; background: var(--violet); }
+.jobs + .sub { margin-top: 28px; }
 
 .skills { margin-top: 40px; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 18px; }
 .skills > div { grid-column: span 2; }
@@ -188,18 +192,32 @@ h1 span {
 .skills dt { font-weight: 750; font-size: 19px; margin-bottom: 8px; color: var(--cyan); }
 .skills > div:nth-child(2) dt, .skills > div:nth-child(5) dt { color: var(--gold); }
 .skills > div:nth-child(3) dt, .skills > div:nth-child(6) dt { color: var(--pink); }
-.skills > div:nth-child(6) { grid-column: 1 / -1; }
+.skills > div:nth-child(7) dt { color: var(--gold); }
+.skills > div:nth-child(n + 6) { grid-column: span 3; }
 .skills .main dd { font-size: clamp(24px, 3vw, 40px); line-height: 1.2; letter-spacing: -.02em; font-weight: 700; }
 
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px 36px; margin-top: 36px; }
+.stats li { position: relative; line-height: 1.4; }
+.stats strong {
+  display: block; width: fit-content; margin-bottom: 8px;
+  font-size: clamp(42px, 5.2vw, 78px); line-height: 1; letter-spacing: -.045em; font-weight: 800;
+  background: var(--name); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+
 .work {
-  display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 32px 48px;
-  padding: clamp(30px, 5vw, 72px); border-radius: 36px;
+  display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 24px 48px;
+  margin-top: 40px; padding: clamp(30px, 5vw, 72px); border-radius: 36px;
   background: linear-gradient(115deg, #d3125f, #6a35ff 60%, #0a78c2); color: #fff;
 }
 .work > div { flex: 1 1 340px; }
-.work div p { margin-top: 14px; max-width: 34em; }
-.work .button { background: #fff; color: #4a1fc4; }
-.work .button.line { background: none; border-color: #fff; color: #fff; }
+.work h3 { font-size: clamp(44px, 7vw, 96px); line-height: 1; letter-spacing: -.04em; font-weight: 800; }
+.work div p { margin-top: 16px; max-width: 34em; font-size: 19px; }
+.tag { padding: 10px 20px; border-radius: 999px; background: #fff; color: #4a1fc4; font-weight: 700; }
+.projects { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 18px; }
+.projects a { color: inherit; text-decoration: none; }
+.projects p { margin-top: 8px; color: var(--soft); }
+.projects span { display: inline-block; margin-top: 14px; color: var(--cyan); font-weight: 650; }
+.projects a:hover span { text-decoration: underline; }
 
 .certs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin-top: 40px; }
 .certs a { color: inherit; text-decoration: none; padding: 16px 16px 24px; }
@@ -209,8 +227,8 @@ h1 span {
 .certs p { color: var(--soft); }
 .certs + .sub { margin-top: 24px; }
 
-.pair { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 22px; }
-.pair h2 { margin-bottom: 14px; font-size: clamp(30px, 3.2vw, 42px); }
+.pair { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr) minmax(0, 1fr); gap: 22px; }
+.pair h2 { margin-bottom: 14px; font-size: clamp(28px, 2.7vw, 38px); }
 .pair p { color: var(--soft); }
 .school { display: flex; gap: 28px; align-items: center; }
 .school img { width: 120px; flex: none; background: #fff; border-radius: 50%; }
@@ -234,8 +252,8 @@ h1 span {
 
 /* Entrance. Only runs when the script is there to finish it. */
 @media (prefers-reduced-motion: no-preference) {
-  .js .band > *:not(.seen), .js .jobs li:not(.seen), .js .skills > div:not(.seen) { opacity: 0; translate: 0 40px; }
-  .band > *, .jobs li, .skills > div { transition: opacity .7s, translate .7s cubic-bezier(.2, .8, .2, 1), border-color .25s, transform .25s ease-out; }
+  .js .band > *:not(.seen), .js .jobs > li:not(.seen), .js .skills > div:not(.seen) { opacity: 0; translate: 0 40px; }
+  .band > *, .jobs > li, .skills > div { transition: opacity .7s, translate .7s cubic-bezier(.2, .8, .2, 1), border-color .25s, transform .25s ease-out; }
 }
 @media print { .js .band *, .js .band > * { opacity: 1 !important; translate: none !important; } }
 
@@ -247,14 +265,15 @@ h1 span {
   .chips li:nth-child(odd) { left: -18px; }
   .skills > div, .skills > .main { grid-column: span 3; }
   .skills > .main { grid-column: 1 / -1; }
-  .skills > div:nth-child(5) { grid-column: 1 / -1; }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .projects { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 560px) {
   .jobs { padding-left: 32px; }
-  .jobs li { padding: 22px; }
-  .jobs li::before { left: -32px; }
-  .jobs li, .certs { grid-template-columns: minmax(0, 1fr); }
-  .skills > div { grid-column: 1 / -1; }
+  .jobs > li { padding: 22px; }
+  .jobs > li::before { left: -32px; }
+  .jobs > li, .certs { grid-template-columns: minmax(0, 1fr); }
+  .skills > div, .skills > div:nth-child(n) { grid-column: 1 / -1; }
   .school { flex-direction: column; align-items: start; }
 }
 @media (prefers-reduced-motion: reduce) {
