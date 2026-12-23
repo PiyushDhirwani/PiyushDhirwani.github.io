@@ -1,986 +1,267 @@
 <!doctype html>
 <html lang="en">
-
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-
-  <title>Piyush Dhirwani • Full Stack Developer, Using AI For Shipping Fast</title>
-  <meta name="description"
-    content="Software engineer building production-grade microservices, AI-powered automation, and reliable end-to-end systems." />
-
-  <meta property="og:title" content="Piyush Dhirwani • Full Stack, AI & Automation" />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://piyushdhirwani.github.io" />
-  <meta property="og:description"
-    content="Explore my journey from IIT Gandhinagar to shipping production microservices and AI automation at BNY." />
-
-  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-  <link rel="manifest" href="/manifest.json" />
-
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['system-ui', 'SF Pro Text', 'Inter', 'sans-serif'],
-          },
-          colors: {
-            brand: {
-              50: '#eef2ff',
-              100: '#e0e7ff',
-              500: '#4f46e5',
-              600: '#4338ca',
-              700: '#3730a3',
-            }
-          }
-        }
-      }
-    }
-  </script>
-  <style>
-    html {
-      scroll-behavior: smooth;
-    }
-
-    .glass {
-      background: radial-gradient(circle at top left, rgba(79, 70, 229, 0.18), transparent 55%), radial-gradient(circle at bottom right, rgba(15, 23, 42, 0.7), transparent 55%);
-    }
-
-    html,
-    body,
-    * {
-      cursor: none !important;
-    }
-
-    .cursor-dot {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 32px;
-      height: 32px;
-      background-image: url('/static/media/fintech-cursor.png');
-      background-size: contain;
-      background-repeat: no-repeat;
-      background-position: center;
-      pointer-events: none;
-      z-index: 50;
-      transform: translate(-50%, -50%);
-      opacity: 0.95;
-      transition: transform 0.12s ease-out;
-    }
-
-    .reveal {
-      opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 0.7s ease-out, transform 0.7s ease-out;
-    }
-
-    .reveal-visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .hero-photo {
-      object-position: 50% 65%;
-    }
-
-    .bg-video {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-      z-index: -20;
-      pointer-events: none;
-      filter: saturate(0.9) contrast(1.05) brightness(0.75);
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .bg-video {
-        display: none;
-      }
-    }
-
-    .journey-line {
-      height: 0%;
-      transition: height 0.8s ease-out;
-    }
-
-    .journey-line.connected {
-      height: 100%;
-    }
-
-    .journey-box {
-      opacity: 0;
-      transform: translateY(16px);
-      transition: opacity 0.6s ease-out, transform 0.6s ease-out;
-    }
-
-    .journey-box.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    #journey-timeline {
-      --journey-rail-x: 50%;
-      --journey-rail-w: 2px;
-      --journey-gap: 28px;
-      --journey-arrow: rgba(148, 163, 184, 0.55);
-    }
-
-    .journey-step {
-      display: grid;
-      grid-template-columns: 1fr 56px 1fr;
-      column-gap: 16px;
-      padding-left: 0 !important;
-      align-items: start;
-    }
-
-    .journey-icon {
-      position: relative !important;
-      left: auto !important;
-      top: auto !important;
-      transform: none !important;
-      margin-top: 20px;
-      z-index: 3;
-    }
-
-    .journey-card {
-      position: relative;
-    }
-
-    .journey-card::before,
-    .journey-card::after {
-      display: none !important;
-    }
-
-    #journey-snake {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    #journey-snake path {
-      stroke: rgba(148, 163, 184, 0.45);
-      stroke-width: 2;
-      fill: none;
-      stroke-linecap: square;
-      stroke-linejoin: miter;
-    }
-
-    #journey-snake path.snake-active {
-      stroke: url(#journeyGradient);
-    }
-
-    #journey-snake .snake-arrow {
-      fill: rgba(148, 163, 184, 0.75);
-    }
-
-    .journey-step:nth-child(odd) .journey-card {
-      grid-column: 3;
-    }
-
-    .journey-step:nth-child(even) .journey-card {
-      grid-column: 1;
-    }
-
-    .journey-step:nth-child(odd) .journey-icon {
-      grid-column: 3;
-      justify-self: start;
-      margin-left: calc(-28px);
-    }
-
-    .journey-step:nth-child(even) .journey-icon {
-      grid-column: 1;
-      justify-self: end;
-      margin-right: calc(-28px);
-    }
-
-    .journey-step:nth-child(odd) .journey-card::before,
-    .journey-step:nth-child(even) .journey-card::before {
-      content: '';
-      position: absolute;
-      top: 44px;
-      width: var(--journey-gap);
-      height: 2px;
-      background: var(--journey-arrow);
-    }
-
-    .journey-step:nth-child(odd) .journey-card::before {
-      left: calc(-1 * var(--journey-gap));
-    }
-
-    .journey-step:nth-child(even) .journey-card::before {
-      right: calc(-1 * var(--journey-gap));
-    }
-
-    .journey-step:nth-child(odd) .journey-card::after,
-    .journey-step:nth-child(even) .journey-card::after {
-      content: '';
-      position: absolute;
-      top: 40px;
-      width: 0;
-      height: 0;
-      border-top: 5px solid transparent;
-      border-bottom: 5px solid transparent;
-    }
-
-    .journey-step:nth-child(odd) .journey-card::after {
-      left: -10px;
-      border-left: 8px solid var(--journey-arrow);
-    }
-
-    .journey-step:nth-child(even) .journey-card::after {
-      right: -10px;
-      border-right: 8px solid var(--journey-arrow);
-    }
-
-    @media (max-width: 720px) {
-      .journey-step {
-        grid-template-columns: 44px 1fr;
-        column-gap: 12px;
-      }
-
-      .journey-icon {
-        grid-column: 1;
-        justify-self: start;
-        margin-top: 16px;
-        margin-left: 0;
-        margin-right: 0;
-      }
-
-      .journey-step:nth-child(odd) .journey-card,
-      .journey-step:nth-child(even) .journey-card {
-        grid-column: 2;
-      }
-
-      .journey-step:nth-child(odd) .journey-card::before,
-      .journey-step:nth-child(even) .journey-card::before {
-        display: none;
-      }
-
-      .journey-step:nth-child(odd) .journey-card::after,
-      .journey-step:nth-child(even) .journey-card::after {
-        display: none;
-      }
-    }
-
-    @media (pointer: coarse) {
-      body {
-        cursor: auto;
-      }
-
-      .cursor-dot {
-        display: none;
-      }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Piyush Dhirwani | AI engineer</title>
+<meta name="description" content="Piyush Dhirwani is an AI engineer at Gruve who builds agentic AI, backend and distributed systems. Previously Software Engineer II at BNY. IIT Gandhinagar graduate.">
+<meta name="google-site-verification" content="yYlIbjPrr8ZV3AgWKYXI51172JdEws1LCljGHkH5Su0">
+<link rel="canonical" href="https://piyushdhirwani.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Piyush Dhirwani | AI engineer">
+<meta property="og:description" content="AI engineer at Gruve. I build agentic AI, backend and distributed systems.">
+<meta property="og:url" content="https://piyushdhirwani.github.io/">
+<meta property="og:image" content="https://piyushdhirwani.github.io/assets/social-preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0726">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.json">
+<link rel="preload" href="/assets/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css">
+<script>
+  // Apply the saved theme before the page paints. Dark is the default.
+  document.documentElement.classList.add("js");
+  try {
+    if (localStorage.getItem("theme") === "light") document.documentElement.dataset.theme = "light";
+  } catch {}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Piyush Dhirwani",
+  "url": "https://piyushdhirwani.github.io/",
+  "jobTitle": "AI Engineer",
+  "worksFor": { "@type": "Organization", "name": "Gruve" },
+  "alumniOf": { "@type": "CollegeOrUniversity", "name": "Indian Institute of Technology Gandhinagar" },
+  "sameAs": [
+    "https://github.com/PiyushDhirwani",
+    "https://www.linkedin.com/in/piyush-dhirwani-879672214",
+    "https://gitlab.com/piyu_dhirwani"
+  ]
+}
+</script>
 </head>
+<body>
+<div class="sky" aria-hidden="true"><i></i><i></i><i></i></div>
+<canvas id="streams" aria-hidden="true"></canvas>
+<a class="skip" href="#main">Skip to content</a>
 
-<body class="min-h-screen bg-transparent text-slate-100 font-sans">
-  <video class="bg-video" autoplay muted loop playsinline preload="metadata">
-    <source src="/static/media/203874-922675723.mp4" type="video/mp4" />
-  </video>
-  <div id="cursor-dot" class="cursor-dot"></div>
-  <div class="fixed inset-0 -z-10 glass"></div>
-  <div class="fixed inset-0 -z-10 bg-gradient-to-b from-slate-950/85 via-slate-950/70 to-slate-900/85"></div>
+<header class="top">
+  <a class="name" href="#main">Piyush Dhirwani</a>
+  <nav aria-label="Sections">
+    <a href="#experience">Experience</a>
+    <a href="#skills">Skills</a>
+    <a href="#work">Projects</a>
+    <a href="#certificates">Certificates</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <button id="theme" type="button" hidden>Light mode</button>
+</header>
 
-  <header class="sticky top-0 z-20 border-b border-white/5 bg-slate-950/80 backdrop-blur">
-    <div class="mx-auto max-w-6xl px-6 py-3 flex items-center justify-between">
-      <div class="flex items-center gap-3 text-sm font-semibold tracking-wide text-slate-300">
-        <div class="h-9 w-9 overflow-hidden rounded-full border border-white/10 bg-slate-900/80">
-          <img src="/static/media/piyush-profile.png" alt="Piyush Dhirwani" class="h-full w-full object-cover">
-        </div>
-        <div class="flex items-center gap-2">
-          <span class="inline-flex h-6 w-6 items-center justify-center rounded-full bg-brand-500/10 text-brand-300 text-xs">
-            PD
-          </span>
-          <span>Piyush Dhirwani</span>
-        </div>
-      </div>
-      <nav class="hidden gap-6 text-sm text-slate-300 md:flex">
-        <a href="#journey" class="hover:text-white">Journey</a>
-        <a href="#impact" class="hover:text-white">Impact</a>
-        <a href="#projects" class="hover:text-white">Projects</a>
-        <a href="#next" class="hover:text-white">Next role</a>
-        <a href="#contact"
-          class="inline-flex items-center rounded-full border border-brand-500/30 bg-brand-500/10 px-4 py-1.5 text-brand-100 hover:border-brand-500/60 hover:bg-brand-500/15 hover:text-white transition">
-          Contact
-        </a>
-      </nav>
+<main id="main">
+
+  <section class="hero">
+    <div class="intro">
+      <h1>Piyush <span>Dhirwani</span></h1>
+      <p class="lead">AI engineer at Gruve. I build agentic AI, backend and distributed systems.</p>
+      <p>I work on systems that track the health and software updates of medical devices across the globe. Before that, I built microservices and AI automation at BNY. Based in Bengaluru, India.</p>
+      <p class="actions">
+        <a class="button" href="mailto:dhirwanipiyush2@gmail.com">Email me</a>
+        <a class="button line" href="https://cal.com/dhirwani/30min">Book a call</a>
+        <a class="button line" href="https://www.linkedin.com/in/piyush-dhirwani-879672214">LinkedIn</a>
+        <a class="button line" href="https://github.com/PiyushDhirwani">GitHub</a>
+      </p>
     </div>
-  </header>
-
-  <main class="mx-auto max-w-6xl px-6 pb-16 pt-10 space-y-24 md:space-y-32">
-    <section class="grid gap-10 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] items-center reveal reveal-visible">
-      <div class="space-y-6">
-        <p class="inline-flex items-center gap-2 rounded-full border border-brand-500/30 bg-brand-500/10 px-3 py-1.5 text-sm font-medium text-brand-100">
-          <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
-          2+ years • Full Stack Developer, Using AI For Shipping Fast
-        </p>
-        <h1 class="text-4xl font-semibold tracking-tight text-white sm:text-5xl md:text-6xl">
-          Shipping production-grade backends<br class="hidden md:block" />
-          and AI-powered workflows.
-        </h1>
-        <p class="max-w-xl text-base leading-relaxed text-slate-300 md:text-lg">
-          I’m a software engineer who enjoys turning messy enterprise workflows into reliable, observable systems.
-          At BNY, I’ve built microservices processing 10,000+ daily transactions, integrated AI into CI/CD and
-          operations, and taken ownership of projects end-to-end from day one.
-        </p>
-        <div class="flex flex-wrap items-center gap-3">
-          <a href="#journey"
-            class="inline-flex items-center justify-center rounded-full bg-brand-500 px-6 py-3 text-base font-medium text-white shadow-lg shadow-brand-500/40 hover:bg-brand-600 transition">
-            Explore my journey
-          </a>
-          <a href="#projects"
-            class="inline-flex items-center justify-center rounded-full border border-white/10 px-6 py-3 text-base font-medium text-slate-100 hover:border-white/40 hover:bg-white/5 transition">
-            See what I’ve built
-          </a>
-        </div>
-        <div class="flex flex-wrap items-center gap-4 pt-2 text-sm text-slate-400 md:text-base">
-          <div>
-            <div class="text-sm font-medium text-slate-200 md:text-base">Current</div>
-            Software Engineer @ BNY
-          </div>
-          <div>
-            <div class="text-sm font-medium text-slate-200 md:text-base">Stack</div>
-            Java • Spring Boot • REST • SQL • AngularJS • Python • GCP • AWS • Docker • Kubernetes • Langchain
-          </div>
-          <div class="flex flex-wrap items-center gap-3">
-            <a href="mailto:dhirwanipiyush2@gmail.com" class="inline-flex items-center gap-1.5 text-sm text-slate-300 hover:text-white">
-              <span class="inline-flex h-6 w-6 items-center justify-center rounded-full bg-white/5">
-                <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none">
-                  <rect x="3" y="5" width="18" height="14" rx="2" ry="2" stroke="currentColor" stroke-width="1.5" />
-                  <path d="M5 7l7 5 7-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
-              </span>
-              <span>Email</span>
-            </a>
-            <a href="https://github.com/PiyushDhirwani" target="_blank" rel="noreferrer" class="inline-flex items-center gap-1.5 text-sm text-slate-300 hover:text-white">
-              <span class="inline-flex h-6 w-6 items-center justify-center rounded-full bg-white/5">
-                <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor">
-                  <path fill-rule="evenodd" clip-rule="evenodd"
-                    d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.5.5.1.66-.22.66-.48 0-.24-.01-.87-.01-1.7-2.78.6-3.37-1.34-3.37-1.34-.45-1.17-1.11-1.48-1.11-1.48-.91-.62.07-.6.07-.6 1 .07 1.53 1.04 1.53 1.04.9 1.52 2.36 1.08 2.94.82.09-.66.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.95 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02A9.47 9.47 0 0 1 12 6.8a9.5 9.5 0 0 1 2.5.34c1.9-1.29 2.74-1.02 2.74-1.02.55 1.38.2 2.4.1 2.65.64.7 1.02 1.59 1.02 2.68 0 3.85-2.34 4.7-4.57 4.95.36.3.68.9.68 1.82 0 1.31-.01 2.37-.01 2.69 0 .26.17.59.67.48A10.01 10.01 0 0 0 22 12c0-5.52-4.48-10-10-10Z" />
-                </svg>
-              </span>
-              <span>GitHub</span>
-            </a>
-            <a href="https://linkedin.com/in/piyush-dhirwani-879672214" target="_blank" rel="noreferrer" class="inline-flex items-center gap-1.5 text-sm text-slate-300 hover:text-white">
-              <span class="inline-flex h-6 w-6 items-center justify-center rounded-full bg-white/5">
-                <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor">
-                  <path
-                    d="M6.94 6.5A1.69 1.69 0 1 1 3.56 6.5a1.69 1.69 0 0 1 3.38 0ZM4 9h2.9v9.5H4V9Zm5.38 0H12.2v1.3h.04c.31-.6 1.1-1.23 2.26-1.23 2.42 0 2.87 1.56 2.87 3.6v5.83h-2.9v-5.16c0-1.23-.02-2.82-1.72-2.82-1.72 0-1.98 1.34-1.98 2.73v5.25H9.38V9Z" />
-                </svg>
-              </span>
-              <span>LinkedIn</span>
-            </a>
-          </div>
-        </div>
-        </div>
+    <div class="portrait" data-tilt>
+      <div class="frame">
+        <img src="/assets/piyush-convocation.webp"
+           srcset="/assets/piyush-convocation-640.webp 640w, /assets/piyush-convocation.webp 1200w"
+           sizes="(max-width: 800px) 90vw, 40vw"
+           width="1200" height="1482" fetchpriority="high"
+           alt="Piyush in a blue graduation gown receiving a degree on stage at the IIT Gandhinagar convocation">
       </div>
+      <ul class="chips" aria-hidden="true"><li>LLMs</li><li>Agentic AI</li><li>Backend</li><li>Distributed systems</li></ul>
+    </div>
+  </section>
 
-      <div class="space-y-4 rounded-3xl border border-white/5 bg-white/5 p-5 shadow-2xl shadow-slate-900/40 backdrop-blur reveal-visible">
-        <div class="overflow-hidden rounded-2xl border border-white/10 bg-slate-950/60">
-          <div class="aspect-[16/10] w-full">
-          <img src="/static/media/convocation.jpg" alt="Graduation ceremony"
-            class="h-full w-full object-contain">
-          </div>
-          <div class="px-3 py-2.5 text-sm text-slate-200">
-            Receiving my convocation degree — the starting point of this journey.
-          </div>
-        </div>
-        <h2 class="text-base font-semibold uppercase tracking-[0.2em] text-slate-400">
-          JOURNEY AS A WORKFLOW
-        </h2>
-        <ol class="relative space-y-4 border-l border-slate-700/60 pl-4 text-base">
-          <li class="space-y-1">
-            <div class="absolute -left-[9px] mt-1 h-4 w-4 rounded-full border border-brand-300 bg-brand-500/80 shadow shadow-brand-500/50">
-            </div>
-            <p class="text-base font-medium uppercase tracking-wider text-slate-400">
-              STEP 4 — OWNERSHIP AT SCALE
-            </p>
-            <p class="font-semibold text-slate-50">Software Engineer @ BNY → microservices, AI, and CI/CD.</p>
-            <p class="text-base text-slate-400">Took over CANOE integration as a new joiner, acting as the de-facto senior dev and
-              owning design, delivery, and production stability.</p>
-          </li>
-          <li class="space-y-1 pt-1">
-            <div class="absolute -left-[9px] mt-1 h-4 w-4 rounded-full border border-slate-500 bg-slate-900"></div>
-            <p class="text-base font-medium uppercase tracking-wider text-slate-400">
-              STEP 3 — PYTHON & AUTOMATION
-            </p>
-            <p class="font-semibold text-slate-50">BNY internship → ETL & ML-powered document processing.</p>
-            <p class="text-base text-slate-400">Cut ETL latency from ~60s to 15s and shipped the team’s first Python production workflow.</p>
-          </li>
-          <li class="space-y-1 pt-1">
-            <div class="absolute -left-[9px] mt-1 h-4 w-4 rounded-full border border-slate-500 bg-slate-900"></div>
-            <p class="text-base font-medium uppercase tracking-wider text-slate-400">
-              STEP 2 — CLOUD INFRA
-            </p>
-            <p class="font-semibold text-slate-50">Adani Group → GCP, Terraform, large-scale workflows.</p>
-            <p class="text-base text-slate-400">Moved on-prem workflows to cloud and helped ship infra for apps serving millions.</p>
-          </li>
-          <li class="space-y-1 pt-1">
-            <div class="absolute -left-[9px] mt-1 h-4 w-4 rounded-full border border-slate-500 bg-slate-900"></div>
-            <p class="text-base font-medium uppercase tracking-wider text-slate-400">
-              STEP 1 — FOUNDATIONS
-            </p>
-            <p class="font-semibold text-slate-50">IIT Gandhinagar → solid CS, ML, and systems base.</p>
-            <p class="text-base text-slate-400">B.Tech in Computer Science, projects in real-time simulation and full-stack apps.</p>
-          </li>
-        </ol>
-        <p class="text-base text-slate-400">
-          Today, I build systems that connect legacy enterprise constraints with modern cloud-native and AI-first practices.
-        </p>
-      </div>
-    </section>
+  <div class="marquee" aria-hidden="true">
+    <ul><li>Agentic AI</li><li>LLM APIs</li><li>RAG</li><li>LangChain</li><li>Java</li><li>Spring Boot</li><li>Kafka</li><li>REST APIs</li><li>Python</li><li>Docker</li><li>Google Cloud</li><li>Terraform</li><li>Redis</li><li>Oracle DB</li></ul><ul><li>Agentic AI</li><li>LLM APIs</li><li>RAG</li><li>LangChain</li><li>Java</li><li>Spring Boot</li><li>Kafka</li><li>REST APIs</li><li>Python</li><li>Docker</li><li>Google Cloud</li><li>Terraform</li><li>Redis</li><li>Oracle DB</li></ul>
+  </div>
 
-    <section id="impact" class="space-y-6 reveal" data-reveal>
-      <div class="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+  <section class="band">
+    <h2>Two years at BNY, in numbers</h2>
+    <ul class="stats">
+      <li><strong>10,000+</strong> transactions a day through services I architected</li>
+      <li><strong>99.9%</strong> uptime across 5 production microservices</li>
+      <li><strong>10,000+</strong> employees using the CI/CD pipeline I built at an AI hackathon</li>
+      <li><strong>75%</strong> less manual intervention with AI error detection</li>
+    </ul>
+  </section>
+
+  <section class="band" id="experience">
+    <h2>Experience</h2>
+    <ol class="jobs">
+      <li class="now">
+        <p class="when">2026 – present</p>
         <div>
-          <h2 class="text-base font-semibold uppercase tracking-[0.2em] text-slate-400">
-            IMPACT IN NUMBERS
-          </h2>
-          <p class="mt-1 text-2xl font-semibold text-white md:text-3xl">
-            Systems that ship, stay up, and save real money.
-          </p>
+          <h3>AI Engineer</h3>
+          <p class="where">Gruve</p>
+          <p>I build systems that monitor medical device health and software updates globally, with real-time support. I also modernize legacy applications into scalable, modern architectures.</p>
         </div>
-      </div>
-      <div class="grid gap-4 md:grid-cols-4">
-        <div class="rounded-2xl border border-white/5 bg-white/5 p-5">
-          <p class="text-3xl font-semibold text-emerald-300">10,000+</p>
-          <p class="mt-1 text-sm font-medium uppercase tracking-wide text-slate-400">daily transactions</p>
-          <p class="mt-2 text-sm text-slate-300">
-            Microservices I architected and deployed process alternative investment workflows with 99.9% uptime.
-          </p>
-        </div>
-        <div class="rounded-2xl border border-white/5 bg-white/5 p-5">
-          <p class="text-3xl font-semibold text-emerald-300">80–90%</p>
-          <p class="mt-1 text-sm font-medium uppercase tracking-wide text-slate-400">ops cost reduction</p>
-          <p class="mt-2 text-sm text-slate-300">
-            Canoe Intelligence integration automated document processing and reconciliation across BNY workflows.
-          </p>
-        </div>
-        <div class="rounded-2xl border border-white/5 bg-white/5 p-5">
-          <p class="text-3xl font-semibold text-emerald-300">75%</p>
-          <p class="mt-1 text-sm font-medium uppercase tracking-wide text-slate-400">less manual triage</p>
-          <p class="mt-2 text-sm text-slate-300">
-            AI-powered error detection flags anomalies, proposes remediation, and triggers real-time email alerts.
-          </p>
-        </div>
-        <div class="rounded-2xl border border-white/5 bg-white/5 p-5">
-          <p class="text-3xl font-semibold text-emerald-300">10,000+</p>
-          <p class="mt-1 text-sm font-medium uppercase tracking-wide text-slate-400">engineers impacted</p>
-          <p class="mt-2 text-sm text-slate-300">
-            AI-driven CI/CD pipeline updates Java base images and opens MRs across enterprise GitLab projects.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <section id="journey" class="space-y-12 reveal" data-reveal>
-      <div class="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+      </li>
+      <li>
+        <p class="when">2026</p>
         <div>
-          <h2 class="text-base font-semibold uppercase tracking-[0.2em] text-slate-400">
-            EXPLORE MY JOURNEY
-          </h2>
-          <p class="mt-1 text-2xl font-semibold text-white md:text-3xl">
-            From new grad to owning production systems.
-          </p>
-        </div>
-        <p class="max-w-xl text-base text-slate-300">
-          I like thinking of my career as a workflow: inputs are messy constraints, outputs are stable services,
-          observability, and teams that can move faster because complexity is hidden behind clean APIs.
-        </p>
-      </div>
-
-      <!-- Journey steps as connected boxes -->
-      <div id="journey-timeline" class="relative mx-auto max-w-2xl">
-        <svg id="journey-snake" aria-hidden="true" preserveAspectRatio="none">
-          <defs>
-            <linearGradient id="journeyGradient" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#4f46e5" />
-              <stop offset="100%" stop-color="#34d399" />
-            </linearGradient>
-          </defs>
-          <path id="journey-snake-path" d="" />
-          <g id="journey-snake-arrows"></g>
-        </svg>
-
-        <div class="relative space-y-8">
-          <article class="journey-box journey-step relative" data-journey-step>
-            <div class="journey-icon flex h-12 w-12 items-center justify-center rounded-xl border border-white/10 bg-slate-900/90 p-2 shadow-lg">
-              <img src="/static/media/iitgn_logo.png" alt="IIT Gandhinagar" class="h-full w-full object-contain">
-            </div>
-            <div class="journey-card flex-1 rounded-2xl border border-white/10 bg-slate-950/80 p-5 shadow-xl">
-              <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Step 1 — Foundations</p>
-              <h3 class="mt-1 text-lg font-semibold text-white">IIT Gandhinagar</h3>
-              <p class="mt-2 text-sm text-slate-300">B.Tech in Computer Science. Solid base in CS, ML, and systems with projects in real-time simulation and full-stack apps.</p>
-            </div>
-          </article>
-
-          <article class="journey-box journey-step relative" data-journey-step>
-            <div class="journey-icon flex h-12 w-12 items-center justify-center rounded-xl border border-white/10 bg-white/5 p-2 shadow-lg">
-              <img src="/static/media/adani.png" alt="Adani Group" class="h-full w-full object-contain">
-            </div>
-            <div class="journey-card flex-1 rounded-2xl border border-white/10 bg-slate-950/80 p-5 shadow-xl">
-              <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Step 2 — Cloud infra</p>
-              <h3 class="mt-1 text-lg font-semibold text-white">Adani Group</h3>
-              <p class="mt-2 text-sm text-slate-300">Moved on-prem workflows to GCP with Terraform. Helped ship infra for Adani One serving millions of users.</p>
-            </div>
-          </article>
-
-          <article class="journey-box journey-step relative" data-journey-step>
-            <div class="journey-icon flex h-12 w-12 items-center justify-center rounded-xl border border-white/10 bg-white/5 p-2 shadow-lg">
-              <img src="static/media/bny_logo.png" alt="BNY" class="h-full w-full object-contain">
-            </div>
-            <div class="journey-card flex-1 rounded-2xl border border-white/10 bg-slate-950/80 p-5 shadow-xl">
-              <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Step 3 — Python & automation</p>
-              <h3 class="mt-1 text-lg font-semibold text-white">BNY (Intern)</h3>
-              <p class="mt-2 text-sm text-slate-300">Cut ETL latency from ~60s to 15s. Shipped the team's first Python production workflow with ML-powered document processing.</p>
-            </div>
-          </article>
-
-          <article class="journey-box journey-step relative" data-journey-step>
-            <div class="journey-icon flex h-12 w-12 items-center justify-center rounded-xl border border-brand-500/30 bg-brand-500/10 p-2 shadow-lg">
-              <img src="static/media/bny_logo.png" alt="BNY Mellon" class="h-full w-full object-contain">
-            </div>
-            <div class="journey-card flex-1 rounded-2xl border border-brand-500/20 bg-slate-950/80 p-5 shadow-xl">
-              <p class="text-xs font-semibold uppercase tracking-wider text-brand-300">Step 4 — Ownership at scale</p>
-              <h3 class="mt-1 text-lg font-semibold text-white">BNY Mellon (Software Engineer)</h3>
-              <p class="mt-2 text-sm text-slate-300">Took over CANOE integration as a new joiner. Architected microservices, integrated AI into CI/CD, and own design, delivery, and production stability.</p>
-            </div>
-          </article>
-        </div>
-      </div>
-
-      <div class="grid gap-6 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] pt-8">
-        <div class="space-y-4 rounded-3xl border border-white/5 bg-slate-950/70 p-5 reveal" data-reveal>
-          <h3 class="text-base font-semibold uppercase tracking-[0.18em] text-slate-400">
-            CANOE — HIGH-OWNERSHIP MICROservice
-          </h3>
-          <p class="text-sm text-slate-200">
-            Shortly after I joined BNY, the senior developer leading CANOE left. The project couldn’t pause, so I stepped
-            up and treated it as if I were the senior engineer on the team.
-          </p>
-          <dl class="mt-3 grid gap-3 text-sm text-slate-300 md:grid-cols-2">
-            <div>
-              <dt class="font-medium text-slate-200">Role</dt>
-              <dd>Acting senior + primary developer for CANOE integration.</dd>
-            </div>
-            <div>
-              <dt class="font-medium text-slate-200">Tech</dt>
-              <dd>Java, Spring Boot, REST APIs, SQL, GitLab CI, Splunk, Eliza AI.</dd>
-            </div>
-            <div>
-              <dt class="font-medium text-slate-200">What I owned</dt>
-              <dd>Design, implementation, deployment, observability, and documentation.</dd>
-            </div>
-            <div>
-              <dt class="font-medium text-slate-200">Outcome</dt>
-              <dd>Production system used across multiple lines of business with measurable cost savings.</dd>
-            </div>
-          </dl>
-          <ul class="mt-3 space-y-2 text-sm text-slate-300">
-            <li>• Designed and implemented REST APIs documented via Swagger UI for easy integration and testing.</li>
-            <li>• Integrated Splunk logging for targeted, queryable logs that cut production debugging time.</li>
-            <li>• Embedded BNY’s internal Eliza AI into CI pipelines to auto-detect outdated backend images and replace
-              them via GitLab API.</li>
-            <li>• Coordinated with managers and infra teams to navigate enterprise approvals and constraints.</li>
-          </ul>
-          <p class="mt-3 text-sm text-slate-300">
-            This was the moment I realized I enjoy taking ownership even when the tech stack is new and the docs are
-            incomplete—as long as there’s a real user and a real problem at the end.
-          </p>
-        </div>
-
-        <div class="space-y-4 rounded-3xl border border-white/5 bg-slate-950/70 p-5 reveal" data-reveal>
-          <h3 class="text-base font-semibold uppercase tracking-[0.18em] text-slate-400">
-            HOW I SHOW UP ON PROJECTS
-          </h3>
-          <ul class="space-y-3 text-sm text-slate-300">
-            <li>
-              <span class="font-medium text-slate-100">Ownership from day one.</span>
-              If something is assigned to me, I treat it as mine—including reading legacy code, talking to other teams,
-              and documenting so others don’t repeat the same path.
-            </li>
-            <li>
-              <span class="font-medium text-slate-100">Shipping under real constraints.</span>
-              I’ve shipped backend services within a week under strict enterprise rules, leaning on automation and AI to
-              accelerate checks, approvals, and quality gates.
-            </li>
-            <li>
-              <span class="font-medium text-slate-100">Making knowledge reusable.</span>
-              I care about knowledge transfer—running walkthroughs, sharing how things work, and making sure others can
-              debug or extend what I’ve built.
-            </li>
+          <h3>Software Engineer II, Backend and AI</h3>
+          <p class="where">BNY</p>
+          <ul>
+            <li>Designed and built an incident resolver for production issues. It reads a plain-language report, works out the intent, and routes it to a RAG pipeline over past incidents and runbooks or to a coding agent.</li>
+            <li>The coding agent uses Splunk logs and GitLab history to find the change at fault, then drafts a fix for engineers to review.</li>
+            <li>Led a team of 4 developers: split up the work, reviewed code and helped new members become productive quickly.</li>
+            <li>Reworked data validation so each object is checked once and reaches downstream services without duplicates.</li>
           </ul>
         </div>
-      </div>
-    </section>
-
-    <section id="projects" class="space-y-8 reveal" data-reveal>
-      <div class="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+      </li>
+      <li>
+        <p class="when">2024 – 2026</p>
         <div>
-          <h2 class="text-base font-semibold uppercase tracking-[0.2em] text-slate-400">
-            SIGNATURE PROJECTS
-          </h2>
-          <p class="mt-1 text-2xl font-semibold text-white md:text-3xl">
-            A few systems I’m proud of.
-          </p>
+          <h3>Software Engineer</h3>
+          <p class="where">BNY</p>
+          <ul>
+            <li>Architected and deployed 5 microservices that automate alternative investment workflows end to end, using Java, Spring Boot, REST APIs and SQL.</li>
+            <li>Integrated the Canoe Intelligence platform with BNY workflows, cutting operational cost by 80&#8288;–&#8288;90%.</li>
+            <li>Built AI-powered error detection that spots anomalies, suggests fixes and sends real-time alerts.</li>
+            <li>Built an AI-driven pipeline that finds the latest Oracle Java base images and opens merge requests to update Dockerfiles, now used across the enterprise.</li>
+            <li>Led security remediation that reduced critical vulnerabilities by 60%.</li>
+            <li>Shortened deployments by automating Jira, SonarQube, image and maintenance window checks.</li>
+          </ul>
         </div>
-      </div>
-
-      <div class="grid gap-6 md:grid-cols-3">
-        <article class="flex flex-col rounded-2xl border border-white/5 bg-slate-950/70 p-4 reveal" data-reveal>
-          <h3 class="text-base font-semibold text-white">CANOE microservices for alternative investments</h3>
-          <p class="mt-2 text-sm text-slate-300">
-            Architected and shipped production microservices integrating Canoe Intelligence into BNY workflows.
-          </p>
-          <ul class="mt-3 flex-1 space-y-1.5 text-sm text-slate-300">
-            <li>• Automated end-to-end alternative investment workflows with 10,000+ daily transactions.</li>
-            <li>• Achieved 80–90% operational cost reduction via intelligent document processing and reconciliation.</li>
-            <li>• Ensured reliability with 99.9% uptime, observability, and structured logging.</li>
-          </ul>
-          <p class="mt-3 text-xs uppercase tracking-wide text-emerald-300">
-            Java • Spring Boot • REST • SQL • Splunk
-          </p>
-        </article>
-
-        <article class="flex flex-col rounded-2xl border border-white/5 bg-slate-950/70 p-4 reveal" data-reveal>
-          <h3 class="text-base font-semibold text-white">AI-powered error detection & alerting</h3>
-          <p class="mt-2 text-sm text-slate-300">
-            Built an AI-driven error detection layer on top of BNY’s internal ML models.
-          </p>
-          <ul class="mt-3 flex-1 space-y-1.5 text-sm text-slate-300">
-            <li>• Automatically identifies anomalies in operational data and proposes remediation paths.</li>
-            <li>• Triggers real-time email alerts, reducing manual intervention by 75%.</li>
-            <li>• Improves reliability for business-critical workflows while keeping humans in the loop.</li>
-          </ul>
-          <p class="mt-3 text-xs uppercase tracking-wide text-emerald-300">
-            Java • Spring Boot • Internal ML APIs • Email integrations
-          </p>
-        </article>
-
-        <article class="flex flex-col rounded-2xl border border-white/5 bg-slate-950/70 p-4 reveal" data-reveal>
-          <h3 class="text-base font-semibold text-white">AI-driven CI/CD image upgrade pipeline</h3>
-          <p class="mt-2 text-sm text-slate-300">
-            Hackathon project that grew into an enterprise-wide capability.
-          </p>
-          <ul class="mt-3 flex-1 space-y-1.5 text-sm text-slate-300">
-            <li>• Uses AI agents to detect latest Oracle Java base images.</li>
-            <li>• Automatically creates merge requests in GitLab to update Dockerfiles.</li>
-            <li>• Now used by 10,000+ employees, reducing drift and improving security posture.</li>
-          </ul>
-          <p class="mt-3 text-xs uppercase tracking-wide text-emerald-300">
-            GitLab CI • Docker • Java • Eliza AI
-          </p>
-        </article>
-      </div>
-
-      <div class="grid gap-6 md:grid-cols-2">
-        <article class="flex flex-col rounded-2xl border border-white/5 bg-slate-950/70 p-4 reveal" data-reveal>
-          <h3 class="text-base font-semibold text-white">Security vulnerability remediation initiative</h3>
-          <p class="mt-2 text-sm text-slate-300">
-            Helped drive down security risk across services through both tooling and education.
-          </p>
-          <ul class="mt-3 flex-1 space-y-1.5 text-sm text-slate-300">
-            <li>• Used VeraCode and other scanners to continuously surface issues.</li>
-            <li>• Led remediation efforts that reduced critical vulnerabilities by 60%.</li>
-            <li>• Mentored developers on secure coding practices to prevent regressions.</li>
-          </ul>
-        </article>
-
-        <article class="flex flex-col rounded-2xl border border-white/5 bg-slate-950/70 p-4 reveal" data-reveal>
-          <h3 class="text-base font-semibold text-white">Shipping fast within enterprise constraints</h3>
-          <p class="mt-2 text-sm text-slate-300">
-            Delivered a backend solution to a client within a week while respecting strict enterprise rules.
-          </p>
-          <ul class="mt-3 flex-1 space-y-1.5 text-sm text-slate-300">
-            <li>• Navigated Jira controls, quality gates, approvals, and infra constraints.</li>
-            <li>• Used AI and automation to speed up validation steps and reduce manual checks.</li>
-            <li>• Shipped a stable, production-ready backend on time.</li>
-          </ul>
-        </article>
-      </div>
-    </section>
-
-    <section id="next" class="space-y-6 reveal" data-reveal>
-      <div class="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+      </li>
+      <li>
+        <p class="when">Summer 2023</p>
         <div>
-          <h2 class="text-sm font-semibold uppercase tracking-[0.2em] text-slate-400">
-            WHAT I’M LOOKING FOR NEXT
-          </h2>
-          <p class="mt-1 text-xl font-semibold text-white md:text-2xl">
-            A place to own backend systems—and keep learning.
-          </p>
+          <h3>Summer Intern</h3>
+          <p class="where">BNY</p>
+          <p>Built Python workflows for secure file transfer and document processing, taking processing time from 1 minute to 15 seconds and improving accuracy with ML-driven extraction.</p>
         </div>
-      </div>
-      <div class="grid gap-6 md:grid-cols-2">
-        <div class="space-y-3 rounded-3xl border border-white/5 bg-slate-950/70 p-5 text-sm text-slate-300">
-          <p>
-            In my next role, I want to keep growing as a software engineer by working on meaningful products and
-            real-world problems. I enjoy building backend systems and APIs, and I’m comfortable moving across the stack
-            when it helps the team ship.
-          </p>
-          <p>
-            I’m especially interested in Java-based systems, cloud-native development, and scalable services—but I’m
-            open to new tools and languages if they’re the right fit for the problem.
-          </p>
-        </div>
-        <div class="space-y-3 rounded-3xl border border-white/5 bg-slate-950/70 p-5 text-sm text-slate-300">
-          <p>
-            I’m looking for teams where I can:
-          </p>
-          <ul class="mt-1 space-y-1.5 text-sm">
-            <li>• Take real ownership of services from design to production.</li>
-            <li>• Learn from experienced engineers and gradually increase my scope.</li>
-            <li>• Work with modern software practices and thoughtful engineering culture.</li>
-            <li>• Share what I learn through documentation, walkthroughs, and mentoring.</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <section id="about" class="space-y-6 reveal" data-reveal>
-      <div class="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+      </li>
+      <li>
+        <p class="when">Summer 2022</p>
         <div>
-          <h2 class="text-sm font-semibold uppercase tracking-[0.2em] text-slate-400">
-            BEYOND THE RESUME
-          </h2>
-          <p class="mt-1 text-xl font-semibold text-white md:text-2xl">
-            Curiosity, side quests, and systems thinking.
-          </p>
+          <h3>DevOps and Data Engineering Intern</h3>
+          <p class="where">Adani Green Energy Ltd.</p>
+          <p>Helped migrate 20&#8288;–&#8288;30% of on-premises workflows to Google Cloud in 2 months. Worked with 6&#8288;–&#8288;7 teams on Terraform infrastructure and backend workflows for the Adani One app, which serves millions of users.</p>
         </div>
-      </div>
-      <div class="grid gap-6 md:grid-cols-2">
-        <div class="space-y-3 rounded-3xl border border-white/5 bg-slate-950/70 p-5 text-sm text-slate-300">
-          <p>
-            Recently, I taught myself how to plan end-to-end international travel—flight bookings, currency, local
-            logistics—and then helped friends do the same. It reminded me that once I understand a system deeply, I can
-            usually explain it clearly to others.
-          </p>
-          <p>
-            I’m also the kind of person who keeps digging if something feels off, whether it’s a broken government
-            website endpoint or a misconfigured enterprise workflow. I like understanding how things really work
-            under the hood.
-          </p>
-        </div>
-        <div class="space-y-3 rounded-3xl border border-white/5 bg-slate-950/70 p-5 text-sm text-slate-300">
-          <p>
-            Outside of work, I enjoy reading about security, infrastructure, and how large systems evolve over time.
-            Reddit is one of my favourite products because it surfaces real stories and edge cases faster than most
-            official channels.
-          </p>
-          <p>
-            I’ve been lucky to work with managers and teammates who trusted me early, and I try to pay that forward by
-            making it easier for the next engineer to ramp up on complex systems.
-          </p>
-        </div>
-      </div>
-    </section>
-  </main>
+      </li>
+    </ol>
+    <p class="sub">Earlier: Python programmer with oCEO at IIT Gandhinagar (January – April 2022) and mentor at Exprto Live (2021).</p>
+  </section>
 
-  <footer id="contact" class="relative overflow-hidden border-t border-white/10 bg-slate-950/90">
-    <div class="pointer-events-none absolute inset-0 bg-gradient-to-r from-brand-500/10 via-transparent to-emerald-500/10" aria-hidden="true"></div>
-    <div class="relative mx-auto flex max-w-6xl flex-col gap-6 px-6 py-12 md:flex-row md:items-center md:justify-between">
+  <section class="band" id="skills">
+    <h2>Skills</h2>
+    <p class="sub">The tech stack isn't a constraint. I adapt fast and focus on solving the problem, from making sense of an ambiguous system to shipping a reliable one.</p>
+    <dl class="skills">
+      <div class="card main"><dt>AI</dt><dd>Agentic AI, LLM APIs, RAG pipelines, LangChain, coding agents</dd></div>
+      <div class="card"><dt>Programming languages</dt><dd>Java, Python, C++, C, SQL, MATLAB</dd></div>
+      <div class="card"><dt>Backend and web</dt><dd>Spring Boot, Kafka, REST APIs, JPA, Java Executor, Flask, Maven, AngularJS, Stripe</dd></div>
+      <div class="card"><dt>Data</dt><dd>Oracle DB, MySQL, MongoDB, Redis, Liquibase</dd></div>
+      <div class="card"><dt>Cloud and operations</dt><dd>Google Cloud, Docker, Terraform, Splunk, Git, GitLab</dd></div>
+      <div class="card"><dt>Security and quality</dt><dd>Veracode, SonarQube, Nexus IQ, Swagger, Postman, Insomnia</dd></div>
+      <div class="card"><dt>Everyday tools</dt><dd>IntelliJ IDEA, VS Code, Windsurf, Jupyter Notebook, Jira, Confluence</dd></div>
+    </dl>
+  </section>
+
+  <section class="band" id="work">
+    <h2>Projects</h2>
+    <div class="work">
       <div>
-        <p class="text-xs font-semibold uppercase tracking-[0.22em] text-slate-400">Contact</p>
-        <p class="text-sm font-semibold text-white">
-          Let’s talk about building reliable backends and AI-powered workflows.
-        </p>
-        <p class="mt-1 text-xs text-slate-400">
-          I’m open to backend-heavy and full-stack roles across domains where I can own systems and keep learning.
-        </p>
+        <h3>StitchUp</h3>
+        <p>A platform I'm building to connect consumers with tailors. It has a full backend, and agentic AI for customer support and recommendations.</p>
       </div>
-      <div class="flex flex-wrap items-center gap-3 text-sm">
-        <a href="mailto:dhirwanipiyush2@gmail.com"
-          class="inline-flex items-center rounded-full border border-white/15 bg-white/5 px-5 py-2.5 text-slate-100 hover:border-white/40 hover:bg-white/10 transition">
-          Email
-        </a>
-        <a href="https://linkedin.com/in/piyush-dhirwani-879672214" target="_blank" rel="noreferrer"
-          class="inline-flex items-center rounded-full border border-white/15 bg-white/5 px-5 py-2.5 text-slate-100 hover:border-white/40 hover:bg-white/10 transition">
-          LinkedIn
-        </a>
-        <a href="https://github.com/PiyushDhirwani" target="_blank" rel="noreferrer"
-          class="inline-flex items-center rounded-full border border-white/15 bg-white/5 px-5 py-2.5 text-slate-100 hover:border-white/40 hover:bg-white/10 transition">
-          GitHub
-        </a>
+      <p class="tag">In progress</p>
+    </div>
+    <div class="projects">
+      <div class="card">
+        <h3>Subscriptions and AI chat</h3>
+        <p>Stripe-based subscriptions and custom AI chat workflows, built with LLM APIs and LangChain.</p>
+      </div>
+      <a class="card" href="https://github.com/PiyushDhirwani/Complex-VPC-on-GCP">
+        <h3>Complex VPC on GCP</h3>
+        <p>A virtual private cloud network project on Google Cloud Platform.</p>
+        <span>View on GitHub</span>
+      </a>
+      <a class="card" href="https://github.com/PiyushDhirwani?tab=repositories">
+        <h3>More on GitHub</h3>
+        <p>Browse the rest of my public code.</p>
+        <span>All repositories</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="band" id="certificates">
+    <h2>Certificates</h2>
+    <div class="certs">
+      <a class="card" data-tilt href="https://www.coursera.org/account/accomplishments/certificate/YY7PCAFDE9WP">
+        <img src="/assets/certificate-deep-learning.webp" width="1000" height="767" loading="lazy" alt="">
+        <h3>Neural Networks and Deep Learning</h3>
+        <p>DeepLearning.AI on Coursera</p>
+      </a>
+      <a class="card" data-tilt href="https://www.cloudskillsboost.google/public_profiles/8da44e09-d609-441f-b147-4d6f7bbf9ed5/badges/1708831">
+        <img src="/assets/badge-google-cloud-ml.webp" width="800" height="534" loading="lazy" alt="">
+        <h3>Perform Foundational Data, ML, and AI Tasks</h3>
+        <p>Google Cloud skill badge, for training and deploying a machine learning model</p>
+      </a>
+    </div>
+    <p class="sub">Also earned: Improving Deep Neural Networks (hyperparameter tuning, regularization and optimization), Learn to Earn Cloud Security Challenge (Level 1, Level 2 and Bonus), and a Teaching Certificate.</p>
+  </section>
+
+  <section class="band pair">
+    <div class="card school">
+      <img src="/assets/iitgn.webp" width="240" height="236" loading="lazy" alt="">
+      <div>
+        <h2>Education</h2>
+        <h3>B.Tech (Bachelor of Technology)</h3>
+        <p>Indian Institute of Technology Gandhinagar<br>November 2020 – June 2024</p>
       </div>
     </div>
-  </footer>
-  <script>
-    (function () {
-      const cursor = document.getElementById('cursor-dot');
-      if (cursor) {
-        window.addEventListener('pointermove', (event) => {
-          cursor.style.opacity = '0.95';
-          cursor.style.transform = `translate(${event.clientX}px, ${event.clientY}px)`;
-        });
+    <div class="card">
+      <h2>Languages</h2>
+      <p>English, Hindi, Marwari and Sindhi</p>
+    </div>
+    <div class="card">
+      <h2>Books I love</h2>
+      <p>Two I would suggest to anyone:
+        <a href="https://drive.google.com/file/d/11j4pKxNqPlH7kF-Hq7Y42JtretW10WPA/view?usp=sharing">my first pick</a> and
+        <a href="https://drive.google.com/file/d/1-OTcOSSMrv5PjMl_tgp3hEDvLC6Ol3ME/view?usp=sharing">my second pick</a>.</p>
+    </div>
+  </section>
 
-        window.addEventListener('pointerleave', () => {
-          cursor.style.opacity = '0';
-        });
+  <section class="contact" id="contact">
+    <h2>Get in touch</h2>
+    <p>Message me directly, without hesitation.</p>
+    <a class="mail" href="mailto:dhirwanipiyush2@gmail.com">dhirwanipiyush2@gmail.com</a>
+    <ul>
+      <li><a href="https://cal.com/dhirwani/30min">Book a 30-minute call</a></li>
+      <li><a href="https://www.linkedin.com/in/piyush-dhirwani-879672214">LinkedIn</a></li>
+      <li><a href="https://github.com/PiyushDhirwani">GitHub</a></li>
+      <li><a href="https://gitlab.com/piyu_dhirwani">GitLab</a></li>
+      <li><a href="https://www.cloudskillsboost.google/public_profiles/8da44e09-d609-441f-b147-4d6f7bbf9ed5">Google Cloud profile</a></li>
+      <li><a href="https://instagram.com/piyu_dhirwani_742">Instagram</a></li>
+    </ul>
+  </section>
+</main>
 
-        window.addEventListener('pointerenter', () => {
-          cursor.style.opacity = '0.95';
-        });
-      }
+<div class="picker">
+  <div id="backgrounds" role="group" aria-label="Choose a background" hidden></div>
+  <button id="background" type="button" aria-expanded="false" aria-controls="backgrounds" hidden>Change background</button>
+</div>
 
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('reveal-visible');
-              observer.unobserve(entry.target);
-            }
-          });
-        },
-        { threshold: 0.15 }
-      );
-
-      document.querySelectorAll('[data-reveal]').forEach((el) => {
-        observer.observe(el);
-      });
-
-      const journeySteps = document.querySelectorAll('[data-journey-step]');
-      const journeyTimeline = document.getElementById('journey-timeline');
-
-      const journeySnakeSvg = document.getElementById('journey-snake');
-      const journeySnakePath = document.getElementById('journey-snake-path');
-      const journeySnakeArrows = document.getElementById('journey-snake-arrows');
-
-      let journeySnakeRaf = 0;
-
-      function scheduleJourneySnakeRebuild() {
-        if (journeySnakeRaf) return;
-        journeySnakeRaf = window.requestAnimationFrame(() => {
-          journeySnakeRaf = 0;
-          buildJourneySnakePath();
-          const visibleCount = document.querySelectorAll('[data-journey-step].visible').length;
-          const total = journeySteps.length;
-          if (total > 0) setSnakeProgress(visibleCount / total);
-        });
-      }
-
-      function buildJourneySnakePath() {
-        if (!journeyTimeline || !journeySnakeSvg || !journeySnakePath) return;
-
-        const stepNodes = Array.from(document.querySelectorAll('[data-journey-step]'));
-        if (stepNodes.length === 0) return;
-
-        const timelineRect = journeyTimeline.getBoundingClientRect();
-        const width = Math.max(1, Math.round(timelineRect.width));
-        const height = Math.max(1, Math.round(journeyTimeline.scrollHeight));
-        journeySnakeSvg.setAttribute('viewBox', `0 0 ${width} ${height}`);
-
-        const leftStartX = 8;
-        const railX = Math.round(width / 2);
-        const points = [];
-
-        const touchPoints = stepNodes.map((node) => {
-          const card = node.querySelector('.journey-card');
-          if (!card) return null;
-          const cardRect = card.getBoundingClientRect();
-
-          const y = Math.round((cardRect.top - timelineRect.top) + 44);
-          const cardMidX = cardRect.left + (cardRect.width / 2);
-          const isRight = cardMidX > (timelineRect.left + (timelineRect.width / 2));
-          const x = isRight
-            ? Math.round(cardRect.left - timelineRect.left)
-            : Math.round(cardRect.right - timelineRect.left);
-
-          return { x, y, isRight };
-        }).filter(Boolean);
-
-        if (touchPoints.length === 0) return;
-
-        points.push({ x: leftStartX, y: touchPoints[0].y });
-        points.push({ x: railX, y: touchPoints[0].y });
-        points.push({ x: touchPoints[0].x, y: touchPoints[0].y });
-        points.push({ x: railX, y: touchPoints[0].y });
-
-        for (let i = 1; i < touchPoints.length; i += 1) {
-          const cur = touchPoints[i];
-          points.push({ x: railX, y: cur.y });
-          points.push({ x: cur.x, y: cur.y });
-          points.push({ x: railX, y: cur.y });
-        }
-
-        const d = points.map((p, idx) => `${idx === 0 ? 'M' : 'L'} ${p.x} ${p.y}`).join(' ');
-        journeySnakePath.setAttribute('d', d);
-        journeySnakePath.classList.add('snake-active');
-
-        if (journeySnakeArrows) {
-          journeySnakeArrows.innerHTML = '';
-          const arrowSize = 10;
-
-          touchPoints.forEach((tp, idx) => {
-            const dir = tp.isRight ? 1 : -1;
-            const tipX = tp.x;
-            const tipY = tp.y;
-            const baseX = tipX - dir * arrowSize;
-            const p1 = `${tipX},${tipY}`;
-            const p2 = `${baseX},${tipY - 5}`;
-            const p3 = `${baseX},${tipY + 5}`;
-
-            const poly = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
-            poly.setAttribute('points', `${p1} ${p2} ${p3}`);
-            poly.setAttribute('class', 'snake-arrow');
-            poly.setAttribute('data-arrow-idx', String(idx));
-            journeySnakeArrows.appendChild(poly);
-          });
-        }
-
-        const totalLen = journeySnakePath.getTotalLength();
-        journeySnakePath.style.strokeDasharray = `${totalLen}`;
-        journeySnakePath.style.strokeDashoffset = `${totalLen}`;
-      }
-
-      function setSnakeProgress(progress) {
-        if (!journeySnakePath) return;
-        const totalLen = journeySnakePath.getTotalLength();
-        const clamped = Math.max(0, Math.min(1, progress));
-        journeySnakePath.style.strokeDashoffset = `${totalLen * (1 - clamped)}`;
-      }
-
-      const journeyObserver = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('visible');
-
-              scheduleJourneySnakeRebuild();
-              window.setTimeout(scheduleJourneySnakeRebuild, 650);
-            }
-          });
-          if (journeyTimeline && journeySteps.length > 0) {
-            const visibleCount = document.querySelectorAll('[data-journey-step].visible').length;
-            const total = journeySteps.length;
-            if (visibleCount > 0) {
-              setSnakeProgress(visibleCount / total);
-            }
-          }
-        },
-        { threshold: 0.3 }
-      );
-
-      buildJourneySnakePath();
-      setSnakeProgress(0);
-
-      journeySteps.forEach((step) => journeyObserver.observe(step));
-
-      window.addEventListener('resize', scheduleJourneySnakeRebuild);
-      window.addEventListener('scroll', scheduleJourneySnakeRebuild, { passive: true });
-    })();
-  </script>
+<script src="/assets/backgrounds.js"></script>
+<script src="/assets/site.js"></script>
 </body>
-
 </html>
