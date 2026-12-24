@@ -101,6 +101,19 @@ a { color: var(--cyan); text-underline-offset: 3px; }
 #backgrounds span { font-size: 14px; line-height: 1.35; color: var(--soft); }
 #backgrounds strong { display: block; font-size: 16px; color: var(--ink); }
 
+/* Snowfall: over the content, under the header and menus */
+#snow { position: fixed; inset: 0; z-index: 2; width: 100%; height: 100%; pointer-events: none; }
+#snow[hidden] { display: none; }
+#backgrounds #snowfall { justify-content: space-between; margin-top: 4px; padding: 10px 14px; border-radius: 16px; background: var(--line); font-weight: 700; }
+#snowfall i { flex: none; width: 48px; height: 28px; padding: 4px; border-radius: 99px; background: #7f7a9c; transition: background .2s; }
+#snowfall i::before { content: ""; display: block; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: transform .2s; }
+#snowfall[aria-checked="true"] i { background: #d3125f; }
+#snowfall[aria-checked="true"] i::before { transform: translateX(20px); }
+[data-snow="on"] .portrait::before {
+  content: ""; position: absolute; z-index: 1; left: -8px; right: -8px; top: -20px; height: 46px; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 470 46' preserveAspectRatio='none'%3E%3Cpath fill='%23d3e4f7' d='M8 30C6 12 26 6 48 8 82 2 118 10 150 6c36-6 72 2 104 0 40-5 76 4 110 1 34-4 62 0 84 5 14 4 17 12 14 20-6 10-18 6-26 3-10-4-15 9-27 8-12 0-14-10-26-9-14 1-15 10-30 9-13-1-15-9-28-8-16 1-18 12-33 11-13-1-14-11-27-11-14 0-17 8-31 7-13-1-16-8-29-7-15 1-17 11-32 10-13-1-14-10-27-10-14 0-17 9-31 8-12-1-14-9-26-8-11 1-15 9-25 6-9-3-14-11-22-11z'/%3E%3Cpath fill='%23fff' d='M8 26C6 10 26 4 48 6 82 0 118 8 150 4c36-6 72 2 104 0 40-5 76 4 110 1 34-4 62 0 84 5 14 4 17 10 14 16-6 8-18 4-26 1-10-4-15 8-27 7-12 0-14-9-26-8-14 1-15 9-30 8-13-1-15-8-28-7-16 1-18 10-33 9-13-1-14-9-27-9-14 0-17 7-31 6-13-1-16-7-29-6-15 1-17 9-32 8-13-1-14-8-27-8-14 0-17 7-31 6-12-1-14-7-26-6-11 1-15 7-25 4-9-3-14-9-22-9z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+
 /* Header */
 .top {
   position: sticky; top: 12px; z-index: 3;
@@ -164,7 +177,7 @@ h1 span {
 @keyframes spin { to { transform: rotate(1turn); } }
 .frame img { position: relative; width: 100%; aspect-ratio: 5 / 6; object-fit: cover; object-position: 30% 30%; border-radius: 30px; }
 .chips li {
-  position: absolute; padding: 10px 18px; border-radius: 999px;
+  position: absolute; z-index: 2; padding: 10px 18px; border-radius: 999px;
   color: #160c3d; font-weight: 750; box-shadow: 0 10px 26px #00000059;
   animation: float 5s ease-in-out infinite alternate;
 }

@@ -7,6 +7,7 @@ There is no build step. Edit the files and push to `main`.
 - `index.html`: all the text and links
 - `assets/style.css`: colours, type and layout
 - `assets/backgrounds.js`: the five animated backgrounds
+- `assets/snow.js`: snowfall, shown from 1 December to 6 January
 - `assets/site.js`: background menu for visitors, theme button and motion
 - `assets/`: images and the font
 
