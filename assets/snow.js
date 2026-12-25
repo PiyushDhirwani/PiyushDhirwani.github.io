@@ -1,5 +1,5 @@
 // Seasonal snowfall over the page. It shows from 1 December to 6 January and visitors
-// can turn it off in the background menu. Delete this file and its script tag to remove it.
+// can turn it off in the header. Delete this file and its script tag to remove it.
 {
   const today = new Date();
   const inSeason = today.getMonth() === 11 || (today.getMonth() === 0 && today.getDate() <= 6);
@@ -13,7 +13,8 @@
     document.body.append(layer);
     const ctx = layer.getContext("2d");
 
-    // Two shapes per theme, drawn once: a soft round flake and a six-armed crystal
+    // White over coloured sections and at night, blue over the white page.
+    // Two shapes per colour, drawn once: a soft round flake and a six-armed crystal
     const shape = (colour, crystal) => {
       const c = document.createElement("canvas");
       c.width = c.height = 64;
@@ -43,10 +44,11 @@
       return c;
     };
     const shapes = {
-      dark: [shape("#ffffff", false), shape("#ffffff", true)],
-      light: [shape("#6f9fd8", false), shape("#4f86c9", true)],
+      white: [shape("#ffffff", false), shape("#ffffff", true)],
+      blue: [shape("#6f9fd8", false), shape("#4f86c9", true)],
     };
 
+    const coloured = document.querySelectorAll(".board, .resolver, .work, .contact");
     let width = 0, height = 0, flakes = [], frame = 0, gust = 0, target = 0;
     const resize = () => {
       const ratio = Math.min(devicePixelRatio || 1, 1.5);
@@ -71,13 +73,15 @@
     };
     const wrap = (n, size) => ((n % size) + size) % size;
     const draw = (time) => {
-      const [round, crystal] = shapes[page.dataset.theme === "light" ? "light" : "dark"];
+      const night = page.dataset.theme === "dark";
+      const areas = [...coloured].map((section) => section.getBoundingClientRect());
       gust += (target - gust) * 0.03;
       ctx.clearRect(0, 0, width, height);
       for (const f of flakes) {
         const near = 0.3 + f.depth;
         const x = wrap(f.x * width + Math.sin(time * f.pace + f.turn) * f.sway + time * 0.006 * near + gust * 90 * near, width + 60) - 30;
         const y = wrap(f.y * height + time * f.speed - scrollY * 0.35 * near, height + 60) - 30;
+        const [round, crystal] = shapes[night || areas.some((area) => y > area.top && y < area.bottom) ? "white" : "blue"];
         ctx.globalAlpha = f.alpha;
         if (f.crystal) {
           ctx.save();
@@ -117,7 +121,7 @@
       try { localStorage.setItem("snow", on ? "on" : "off"); } catch {}
       run();
     });
-    document.getElementById("backgrounds").append(toggle);
+    document.getElementById("switches").prepend(toggle);
 
     addEventListener("resize", resize);
     addEventListener("pointermove", (e) => { target = e.clientX / innerWidth * 2 - 1; }, { passive: true });

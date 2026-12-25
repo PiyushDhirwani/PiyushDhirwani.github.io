@@ -15,18 +15,17 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0b0726">
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="manifest" href="/manifest.json">
-<link rel="preload" href="/assets/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/style.css">
+<meta name="theme-color" content="#ffc91f">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<link rel="preload" href="assets/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
 <script>
-  // Apply the saved theme before the page paints. Dark is the default.
-  document.documentElement.classList.add("js");
+  // Apply the saved theme before the page paints. Light is the default.
   try {
-    if (localStorage.getItem("theme") === "light") document.documentElement.dataset.theme = "light";
+    if (localStorage.getItem("theme") === "dark") document.documentElement.dataset.theme = "dark";
   } catch {}
 </script>
 <script type="application/ld+json">
@@ -47,194 +46,167 @@
 </script>
 </head>
 <body>
-<div class="sky" aria-hidden="true"><i></i><i></i><i></i></div>
-<canvas id="streams" aria-hidden="true"></canvas>
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="top">
-  <a class="name" href="#main">Piyush Dhirwani</a>
   <nav aria-label="Sections">
     <a href="#experience">Experience</a>
     <a href="#skills">Skills</a>
     <a href="#work">Projects</a>
-    <a href="#certificates">Certificates</a>
+    <a href="#education">Education</a>
     <a href="#contact">Contact</a>
   </nav>
-  <button id="theme" type="button" hidden>Light mode</button>
+  <div class="switches" id="switches">
+    <button id="theme" type="button" hidden>Night mode</button>
+  </div>
 </header>
 
 <main id="main">
 
-  <section class="hero">
+  <section class="board">
+    <p class="hindi" lang="hi">पियुष धीरवानी</p>
+    <h1>Piyush Dhirwani</h1>
     <div class="intro">
-      <h1>Piyush <span>Dhirwani</span></h1>
       <p class="lead">AI engineer at Gruve. I build agentic AI, backend and distributed systems.</p>
-      <p>I work on systems that track the health and software updates of medical devices across the globe. Before that, I built microservices and AI automation at BNY. Based in Bengaluru, India.</p>
-      <p class="actions">
-        <a class="button" href="mailto:dhirwanipiyush2@gmail.com">Email me</a>
-        <a class="button line" href="https://cal.com/dhirwani/30min">Book a call</a>
-        <a class="button line" href="https://www.linkedin.com/in/piyush-dhirwani-879672214">LinkedIn</a>
-        <a class="button line" href="https://github.com/PiyushDhirwani">GitHub</a>
-      </p>
-    </div>
-    <div class="portrait" data-tilt>
-      <div class="frame">
-        <img src="/assets/piyush-convocation.webp"
-           srcset="/assets/piyush-convocation-640.webp 640w, /assets/piyush-convocation.webp 1200w"
-           sizes="(max-width: 800px) 90vw, 40vw"
-           width="1200" height="1482" fetchpriority="high"
-           alt="Piyush in a blue graduation gown receiving a degree on stage at the IIT Gandhinagar convocation">
+      <div>
+        <p>I work on systems that track the health and software updates of medical devices across the globe. Before that, I built microservices and AI automation at BNY. Based in Bengaluru, India.</p>
+        <p class="actions">
+          <a class="button" href="mailto:dhirwanipiyush2@gmail.com">Email me</a>
+          <a href="https://cal.com/dhirwani/30min">Book a call</a>
+          <a href="https://www.linkedin.com/in/piyush-dhirwani-879672214">LinkedIn</a>
+          <a href="https://github.com/PiyushDhirwani">GitHub</a>
+        </p>
       </div>
-      <ul class="chips" aria-hidden="true"><li>LLMs</li><li>Agentic AI</li><li>Backend</li><li>Distributed systems</li></ul>
     </div>
   </section>
 
-  <div class="marquee" aria-hidden="true">
-    <ul><li>Agentic AI</li><li>LLM APIs</li><li>RAG</li><li>LangChain</li><li>Java</li><li>Spring Boot</li><li>Kafka</li><li>REST APIs</li><li>Python</li><li>Docker</li><li>Google Cloud</li><li>Terraform</li><li>Redis</li><li>Oracle DB</li></ul><ul><li>Agentic AI</li><li>LLM APIs</li><li>RAG</li><li>LangChain</li><li>Java</li><li>Spring Boot</li><li>Kafka</li><li>REST APIs</li><li>Python</li><li>Docker</li><li>Google Cloud</li><li>Terraform</li><li>Redis</li><li>Oracle DB</li></ul>
-  </div>
-
-  <section class="band">
-    <h2>Two years at BNY, in numbers</h2>
-    <ul class="stats">
-      <li><strong>10,000+</strong> transactions a day through services I architected</li>
-      <li><strong>99.9%</strong> uptime across 5 production microservices</li>
-      <li><strong>10,000+</strong> employees using the CI/CD pipeline I built at an AI hackathon</li>
-      <li><strong>75%</strong> less manual intervention with AI error detection</li>
-    </ul>
+  <section class="resolver" id="resolver">
+    <div class="ask">
+      <h2>Send an incident down the line</h2>
+      <p>At BNY I built a resolver for production issues. It reads a plain-language report, works out the intent, then routes it to past incidents and runbooks or to a coding agent that drafts a fix.</p>
+      <div class="reports" id="reports" role="group" aria-label="Choose a report to send" hidden></div>
+    </div>
+    <div class="track" id="track" aria-hidden="true"></div>
+    <p class="status" id="status" aria-live="polite"></p>
+    <p class="note">A simplified illustration. The reports are made up.</p>
   </section>
 
   <section class="band" id="experience">
     <h2>Experience</h2>
-    <ol class="jobs">
-      <li class="now">
-        <p class="when">2026 – present</p>
-        <div>
-          <h3>AI Engineer</h3>
-          <p class="where">Gruve</p>
-          <p>I build systems that monitor medical device health and software updates globally, with real-time support. I also modernize legacy applications into scalable, modern architectures.</p>
-        </div>
+    <ol class="line">
+      <li class="gruve">
+        <div class="firm"><h3>Gruve</h3></div>
+        <ol>
+          <li>
+            <h4>AI Engineer</h4>
+            <p class="when">2026 to present</p>
+            <p>I build systems that monitor medical device health and software updates globally, with real-time support. I also modernize legacy applications into scalable, modern architectures.</p>
+          </li>
+        </ol>
       </li>
-      <li>
-        <p class="when">2026</p>
-        <div>
-          <h3>Software Engineer II, Backend and AI</h3>
-          <p class="where">BNY</p>
-          <ul>
-            <li>Designed and built an incident resolver for production issues. It reads a plain-language report, works out the intent, and routes it to a RAG pipeline over past incidents and runbooks or to a coding agent.</li>
-            <li>The coding agent uses Splunk logs and GitLab history to find the change at fault, then drafts a fix for engineers to review.</li>
-            <li>Led a team of 4 developers: split up the work, reviewed code and helped new members become productive quickly.</li>
-            <li>Reworked data validation so each object is checked once and reaches downstream services without duplicates.</li>
+      <li class="bny">
+        <div class="firm">
+          <h3>BNY</h3>
+          <ul class="results">
+            <li><strong>10,000+</strong> transactions a day through services I architected</li>
+            <li><strong>99.9%</strong> uptime across 5 production microservices</li>
+            <li><strong>10,000+</strong> employees using the CI/CD pipeline I built at an AI hackathon</li>
+            <li><strong>75%</strong> less manual intervention with AI error detection</li>
           </ul>
         </div>
+        <ol>
+          <li>
+            <h4>Software Engineer II, Backend and AI</h4>
+            <p class="when">2026</p>
+            <ul>
+              <li>Designed and built an incident resolver for production issues. It reads a plain-language report, works out the intent, and routes it to a RAG pipeline over past incidents and runbooks or to a coding agent.</li>
+              <li>The coding agent uses Splunk logs and GitLab history to find the change at fault, then drafts a fix for engineers to review.</li>
+              <li>Led a team of 4 developers: split up the work, reviewed code and helped new members become productive quickly.</li>
+              <li>Reworked data validation so each object is checked once and reaches downstream services without duplicates.</li>
+            </ul>
+          </li>
+          <li>
+            <h4>Software Engineer</h4>
+            <p class="when">2024 to 2026</p>
+            <ul>
+              <li>Architected and deployed 5 microservices that automate alternative investment workflows end to end, using Java, Spring Boot, REST APIs and SQL.</li>
+              <li>Integrated the Canoe Intelligence platform with BNY workflows, cutting operational cost by 80&#8288;–&#8288;90%.</li>
+              <li>Built AI-powered error detection that spots anomalies, suggests fixes and sends real-time alerts.</li>
+              <li>Built an AI-driven pipeline that finds the latest Oracle Java base images and opens merge requests to update Dockerfiles, now used across the enterprise.</li>
+              <li>Led security remediation that reduced critical vulnerabilities by 60%.</li>
+              <li>Shortened deployments by automating Jira, SonarQube, image and maintenance window checks.</li>
+            </ul>
+          </li>
+          <li>
+            <h4>Summer Intern</h4>
+            <p class="when">Summer 2023</p>
+            <p>Built Python workflows for secure file transfer and document processing, taking processing time from 1 minute to 15 seconds and improving accuracy with ML-driven extraction.</p>
+          </li>
+        </ol>
       </li>
-      <li>
-        <p class="when">2024 – 2026</p>
-        <div>
-          <h3>Software Engineer</h3>
-          <p class="where">BNY</p>
-          <ul>
-            <li>Architected and deployed 5 microservices that automate alternative investment workflows end to end, using Java, Spring Boot, REST APIs and SQL.</li>
-            <li>Integrated the Canoe Intelligence platform with BNY workflows, cutting operational cost by 80&#8288;–&#8288;90%.</li>
-            <li>Built AI-powered error detection that spots anomalies, suggests fixes and sends real-time alerts.</li>
-            <li>Built an AI-driven pipeline that finds the latest Oracle Java base images and opens merge requests to update Dockerfiles, now used across the enterprise.</li>
-            <li>Led security remediation that reduced critical vulnerabilities by 60%.</li>
-            <li>Shortened deployments by automating Jira, SonarQube, image and maintenance window checks.</li>
-          </ul>
-        </div>
-      </li>
-      <li>
-        <p class="when">Summer 2023</p>
-        <div>
-          <h3>Summer Intern</h3>
-          <p class="where">BNY</p>
-          <p>Built Python workflows for secure file transfer and document processing, taking processing time from 1 minute to 15 seconds and improving accuracy with ML-driven extraction.</p>
-        </div>
-      </li>
-      <li>
-        <p class="when">Summer 2022</p>
-        <div>
-          <h3>DevOps and Data Engineering Intern</h3>
-          <p class="where">Adani Green Energy Ltd.</p>
-          <p>Helped migrate 20&#8288;–&#8288;30% of on-premises workflows to Google Cloud in 2 months. Worked with 6&#8288;–&#8288;7 teams on Terraform infrastructure and backend workflows for the Adani One app, which serves millions of users.</p>
-        </div>
+      <li class="adani">
+        <div class="firm"><h3>Adani Green Energy</h3></div>
+        <ol>
+          <li>
+            <h4>DevOps and Data Engineering Intern</h4>
+            <p class="when">Summer 2022</p>
+            <p>Helped migrate 20&#8288;–&#8288;30% of on-premises workflows to Google Cloud in 2 months. Worked with 6&#8288;–&#8288;7 teams on Terraform infrastructure and backend workflows for the Adani One app, which serves millions of users.</p>
+          </li>
+        </ol>
       </li>
     </ol>
-    <p class="sub">Earlier: Python programmer with oCEO at IIT Gandhinagar (January – April 2022) and mentor at Exprto Live (2021).</p>
+    <p class="also">Earlier: Python programmer with oCEO at IIT Gandhinagar (January – April 2022) and mentor at Exprto Live (2021).</p>
   </section>
 
   <section class="band" id="skills">
     <h2>Skills</h2>
     <p class="sub">The tech stack isn't a constraint. I adapt fast and focus on solving the problem, from making sense of an ambiguous system to shipping a reliable one.</p>
     <dl class="skills">
-      <div class="card main"><dt>AI</dt><dd>Agentic AI, LLM APIs, RAG pipelines, LangChain, coding agents</dd></div>
-      <div class="card"><dt>Programming languages</dt><dd>Java, Python, C++, C, SQL, MATLAB</dd></div>
-      <div class="card"><dt>Backend and web</dt><dd>Spring Boot, Kafka, REST APIs, JPA, Java Executor, Flask, Maven, AngularJS, Stripe</dd></div>
-      <div class="card"><dt>Data</dt><dd>Oracle DB, MySQL, MongoDB, Redis, Liquibase</dd></div>
-      <div class="card"><dt>Cloud and operations</dt><dd>Google Cloud, Docker, Terraform, Splunk, Git, GitLab</dd></div>
-      <div class="card"><dt>Security and quality</dt><dd>Veracode, SonarQube, Nexus IQ, Swagger, Postman, Insomnia</dd></div>
-      <div class="card"><dt>Everyday tools</dt><dd>IntelliJ IDEA, VS Code, Windsurf, Jupyter Notebook, Jira, Confluence</dd></div>
+      <div><dt>AI</dt><dd>Agentic AI, LLM APIs, RAG pipelines, LangChain, coding agents</dd></div>
+      <div><dt>Programming languages</dt><dd>Java, Python, C++, C, SQL, MATLAB</dd></div>
+      <div><dt>Backend and web</dt><dd>Spring Boot, Kafka, REST APIs, JPA, Java Executor, Flask, Maven, AngularJS, Stripe</dd></div>
+      <div><dt>Data</dt><dd>Oracle DB, MySQL, MongoDB, Redis, Liquibase</dd></div>
+      <div><dt>Cloud and operations</dt><dd>Google Cloud, Docker, Terraform, Splunk, Git, GitLab</dd></div>
+      <div><dt>Security and quality</dt><dd>Veracode, SonarQube, Nexus IQ, Swagger, Postman, Insomnia</dd></div>
+      <div><dt>Everyday tools</dt><dd>IntelliJ IDEA, VS Code, Windsurf, Jupyter Notebook, Jira, Confluence</dd></div>
     </dl>
   </section>
 
-  <section class="band" id="work">
+  <section class="work" id="work">
     <h2>Projects</h2>
-    <div class="work">
-      <div>
-        <h3>StitchUp</h3>
-        <p>A platform I'm building to connect consumers with tailors. It has a full backend, and agentic AI for customer support and recommendations.</p>
-      </div>
-      <p class="tag">In progress</p>
+    <div class="stitchup">
+      <h3>StitchUp</h3>
+      <p>A platform I'm building to connect consumers with tailors. It has a full backend, and agentic AI for customer support and recommendations. Still in progress.</p>
     </div>
-    <div class="projects">
-      <div class="card">
-        <h3>Subscriptions and AI chat</h3>
-        <p>Stripe-based subscriptions and custom AI chat workflows, built with LLM APIs and LangChain.</p>
-      </div>
-      <a class="card" href="https://github.com/PiyushDhirwani/Complex-VPC-on-GCP">
-        <h3>Complex VPC on GCP</h3>
-        <p>A virtual private cloud network project on Google Cloud Platform.</p>
-        <span>View on GitHub</span>
-      </a>
-      <a class="card" href="https://github.com/PiyushDhirwani?tab=repositories">
-        <h3>More on GitHub</h3>
-        <p>Browse the rest of my public code.</p>
-        <span>All repositories</span>
-      </a>
-    </div>
+    <ul class="others">
+      <li><h3>Subscriptions and AI chat</h3><p>Stripe-based subscriptions and custom AI chat workflows, built with LLM APIs and LangChain.</p></li>
+      <li><h3><a href="https://github.com/PiyushDhirwani/Complex-VPC-on-GCP">Complex VPC on GCP</a></h3><p>A virtual private cloud network project on Google Cloud Platform.</p></li>
+      <li><h3><a href="https://github.com/PiyushDhirwani?tab=repositories">All repositories on GitHub</a></h3><p>Browse the rest of my public code.</p></li>
+    </ul>
   </section>
 
-  <section class="band" id="certificates">
-    <h2>Certificates</h2>
-    <div class="certs">
-      <a class="card" data-tilt href="https://www.coursera.org/account/accomplishments/certificate/YY7PCAFDE9WP">
-        <img src="/assets/certificate-deep-learning.webp" width="1000" height="767" loading="lazy" alt="">
-        <h3>Neural Networks and Deep Learning</h3>
-        <p>DeepLearning.AI on Coursera</p>
-      </a>
-      <a class="card" data-tilt href="https://www.cloudskillsboost.google/public_profiles/8da44e09-d609-441f-b147-4d6f7bbf9ed5/badges/1708831">
-        <img src="/assets/badge-google-cloud-ml.webp" width="800" height="534" loading="lazy" alt="">
-        <h3>Perform Foundational Data, ML, and AI Tasks</h3>
-        <p>Google Cloud skill badge, for training and deploying a machine learning model</p>
-      </a>
-    </div>
-    <p class="sub">Also earned: Improving Deep Neural Networks (hyperparameter tuning, regularization and optimization), Learn to Earn Cloud Security Challenge (Level 1, Level 2 and Bonus), and a Teaching Certificate.</p>
-  </section>
-
-  <section class="band pair">
-    <div class="card school">
-      <img src="/assets/iitgn.webp" width="240" height="236" loading="lazy" alt="">
-      <div>
-        <h2>Education</h2>
-        <h3>B.Tech (Bachelor of Technology)</h3>
-        <p>Indian Institute of Technology Gandhinagar<br>November 2020 – June 2024</p>
-      </div>
-    </div>
-    <div class="card">
-      <h2>Languages</h2>
+  <section class="band education" id="education">
+    <img class="photo" src="assets/piyush-convocation.webp"
+       srcset="assets/piyush-convocation-640.webp 640w, assets/piyush-convocation.webp 1200w"
+       sizes="(max-width: 800px) 90vw, 42vw" width="1200" height="1482" loading="lazy"
+       alt="Piyush in a blue graduation gown receiving a degree on stage at the IIT Gandhinagar convocation">
+    <div>
+      <h2>Education</h2>
+      <p class="degree">B.Tech (Bachelor of Technology), Indian Institute of Technology Gandhinagar</p>
+      <p>November 2020 – June 2024</p>
+      <h3 id="certificates">Certificates</h3>
+      <ul class="certs">
+        <li><a href="https://www.coursera.org/account/accomplishments/certificate/YY7PCAFDE9WP">
+          <img src="assets/certificate-deep-learning.webp" width="1000" height="767" loading="lazy" alt="">
+          <span><strong>Neural Networks and Deep Learning</strong> DeepLearning.AI on Coursera</span></a></li>
+        <li><a href="https://www.cloudskillsboost.google/public_profiles/8da44e09-d609-441f-b147-4d6f7bbf9ed5/badges/1708831">
+          <img src="assets/badge-google-cloud-ml.webp" width="800" height="534" loading="lazy" alt="">
+          <span><strong>Perform Foundational Data, ML, and AI Tasks</strong> Google Cloud skill badge, for training and deploying a machine learning model</span></a></li>
+      </ul>
+      <p>Also earned: Improving Deep Neural Networks (hyperparameter tuning, regularization and optimization), Learn to Earn Cloud Security Challenge (Level 1, Level 2 and Bonus), and a Teaching Certificate.</p>
+      <h3>Languages</h3>
       <p>English, Hindi, Marwari and Sindhi</p>
-    </div>
-    <div class="card">
-      <h2>Books I love</h2>
+      <h3>Books I love</h3>
       <p>Two I would suggest to anyone:
         <a href="https://drive.google.com/file/d/11j4pKxNqPlH7kF-Hq7Y42JtretW10WPA/view?usp=sharing">my first pick</a> and
         <a href="https://drive.google.com/file/d/1-OTcOSSMrv5PjMl_tgp3hEDvLC6Ol3ME/view?usp=sharing">my second pick</a>.</p>
@@ -256,13 +228,8 @@
   </section>
 </main>
 
-<div class="picker">
-  <div id="backgrounds" role="group" aria-label="Choose a background" hidden></div>
-  <button id="background" type="button" aria-expanded="false" aria-controls="backgrounds" hidden>Change background</button>
-</div>
-
-<script src="/assets/backgrounds.js"></script>
-<script src="/assets/site.js"></script>
-<script src="/assets/snow.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/resolver.js"></script>
+<script src="assets/snow.js"></script>
 </body>
 </html>
