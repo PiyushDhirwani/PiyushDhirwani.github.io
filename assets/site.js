@@ -133,6 +133,22 @@
     }
   }
 
+  // The video loads from Loom only when someone plays it
+  const video = document.querySelector(".video");
+  video.addEventListener("click", (e) => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    const player = document.createElement("iframe");
+    const box = document.createElement("div");
+    player.src = video.dataset.embed;
+    player.title = "Video: Building AI testing and data validation tools";
+    player.allow = "autoplay; fullscreen";
+    box.className = "video seen";
+    box.append(player);
+    video.replaceWith(box);
+    player.focus();
+  });
+
   // Sections rise into place the first time they are reached
   const targets = document.querySelectorAll(".band > *, .jobs > li, .skills > div");
   const watcher = new IntersectionObserver((entries) => {
